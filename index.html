@@ -37,7 +37,6 @@
       transition: background 0.4s ease;
     }
 
-    /* KİŞİYE ÖZEL TEMALAR */
     body[data-theme="soft-cream"] {
       background-image:
         radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.22), transparent 45%),
@@ -90,10 +89,7 @@
       background-size: cover, cover, 240px 240px, cover;
     }
 
-    .app {
-      width: 100%;
-      max-width: 900px;
-    }
+    .app { width: 100%; max-width: 900px; }
 
     header {
       display: flex;
@@ -128,18 +124,9 @@
       font-size: 0.94rem;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 800;
-    }
+    header h1 { margin: 0; font-size: 1.22rem; font-weight: 800; }
 
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .theme-picker {
       padding: 7px 11px;
@@ -212,15 +199,8 @@
       transition: transform 0.12s ease, filter 0.2s ease, opacity 0.2s ease;
     }
 
-    button:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    button:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
     .btn-success { background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; }
@@ -256,6 +236,12 @@
       color: #1d4ed8;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
     .player-list {
       list-style: none;
       padding: 0;
@@ -277,12 +263,7 @@
       font-size: 0.92rem;
     }
 
-    .player-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .player-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .pill {
       font-size: 0.72rem;
@@ -293,7 +274,8 @@
     .pill-host { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; }
     .pill-bot { background: rgba(13, 148, 136, 0.16); color: #0f766e; }
     .pill-me { background: rgba(217, 119, 6, 0.18); color: #b45309; }
-    .pill-streak { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+    .pill-done { background: rgba(16, 185, 129, 0.18); color: #065f46; }
+    .pill-wait { background: rgba(100, 116, 139, 0.16); color: #334155; }
 
     .btn-remove-bot {
       width: auto;
@@ -306,10 +288,9 @@
       border: 1px solid rgba(220, 38, 38, 0.4);
     }
 
-    /* OYUN SAHNESİ */
     .hud-top {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 10px;
     }
@@ -326,7 +307,7 @@
 
     .hud-box strong {
       display: block;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--ink);
       margin-top: 2px;
     }
@@ -362,23 +343,10 @@
       flex-wrap: wrap;
     }
 
-    .selected-country-tag {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #fde68a;
-    }
+    .selected-country-tag { font-size: 0.88rem; font-weight: 800; color: #fde68a; }
 
-    .zoom-btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    .zoom-btns button {
-      width: auto;
-      margin: 0;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-    }
+    .zoom-btns { display: flex; gap: 6px; }
+    .zoom-btns button { width: auto; margin: 0; padding: 5px 10px; font-size: 0.82rem; }
 
     #world-map {
       width: 100%;
@@ -389,14 +357,14 @@
     }
 
     .continent-label {
-      background: rgba(15, 23, 42, 0.76) !important;
-      border: 1px solid rgba(255, 255, 255, 0.38) !important;
+      background: rgba(15, 23, 42, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.34) !important;
       color: #f8fafc !important;
       font-weight: 800 !important;
       font-size: 0.72rem !important;
       padding: 2px 8px !important;
       border-radius: 999px !important;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
       pointer-events: none !important;
     }
 
@@ -405,10 +373,10 @@
       border: 2px solid #fde68a !important;
       color: #ffffff !important;
       font-weight: 900 !important;
-      font-size: 0.8rem !important;
-      padding: 4px 10px !important;
+      font-size: 0.78rem !important;
+      padding: 3px 9px !important;
       border-radius: 999px !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
       pointer-events: none !important;
     }
 
@@ -420,12 +388,7 @@
       margin-bottom: 12px;
     }
 
-    .suggestions-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .suggestions-box { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
     .chip-btn {
       width: auto;
@@ -457,18 +420,8 @@
       flex-wrap: wrap;
     }
 
-    .hint-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .hint-list li {
-      margin-bottom: 6px;
-      line-height: 1.38;
-    }
+    .hint-list { margin: 0; padding-left: 18px; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+    .hint-list li { margin-bottom: 6px; line-height: 1.38; }
 
     .result-banner {
       background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(37, 99, 235, 0.14));
@@ -477,7 +430,7 @@
       padding: 13px;
       margin-bottom: 12px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-align: center;
     }
 
@@ -489,10 +442,14 @@
       margin-top: 6px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
+      .hud-top { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
       body { padding: 8px; }
       .card { padding: 13px; border-radius: 16px; }
-      .hud-top { grid-template-columns: 1fr; }
       #world-map { height: 270px; }
     }
   </style>
@@ -544,11 +501,30 @@
 
       <button id="add-bot-btn" type="button" class="btn-soft">+ Test İçin Bot Ekle</button>
 
-      <label for="rounds-per-player-select">Kişi Başı Tahmin Turu (Kurucu Seçer)</label>
+      <div class="grid-2">
+        <div>
+          <label for="game-mode-select">Oyun Modu (Kurucu)</label>
+          <select id="game-mode-select">
+            <option value="turn_pick">Sıralı Seç &amp; Tahmin</option>
+            <option value="free_for_all">Herkes Tek Başına (100p)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="difficulty-select">Zorluk Seviyesi (Kurucu)</label>
+          <select id="difficulty-select">
+            <option value="easy">Kolay (Kıta Görünür)</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Zor (Kıta Yok + 1 Ek İpucu)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="rounds-per-player-select">Kişi Başı Tur Sayısı (Kurucu)</label>
       <select id="rounds-per-player-select">
-        <option value="1">Her Oyuncu 1 Kez Tahmin Etsin</option>
-        <option value="2" selected>Her Oyuncu 2 Kez Tahmin Etsin</option>
-        <option value="3">Her Oyuncu 3 Kez Tahmin Etsin</option>
+        <option value="1">Her Oyuncu 1 Tur</option>
+        <option value="2" selected>Her Oyuncu 2 Tur</option>
+        <option value="3">Her Oyuncu 3 Tur</option>
       </select>
 
       <button id="start-game-btn" type="button" class="btn-success">Oyunu Başlat</button>
@@ -559,8 +535,9 @@
     <!-- OYUN EKRANI -->
     <section id="game-screen" class="card hidden">
       <div class="hud-top">
-        <div class="hud-box">Tahminci<strong id="guesser-name">-</strong></div>
-        <div class="hud-box">Ülkeyi Seçen<strong id="picker-name">-</strong></div>
+        <div class="hud-box">Mod / Zorluk<strong id="mode-diff-el">-</strong></div>
+        <div class="hud-box">Sıra / Rol<strong id="role-el">-</strong></div>
+        <div class="hud-box">Kıta Bilgisi<strong id="continent-info-el">-</strong></div>
         <div class="hud-box">Hedef Puan<strong id="potential-pts-el">100p</strong></div>
       </div>
 
@@ -580,25 +557,24 @@
 
       <div id="interactive-input-panel" class="guess-input-panel hidden">
         <label id="country-input-label" for="country-type-input">Ülke Adı Yazarak Ara veya Haritaya Tıkla</label>
-        <input id="country-type-input" type="text" placeholder="Örn: Türkiye, İtalya, Japonya, Brezilya, Mısır..." autocomplete="off" />
+        <input id="country-type-input" type="text" placeholder="Örn: Türkiye, İtalya, Japonya, Brezilya, Meksika..." autocomplete="off" />
         <div id="suggestions-box" class="suggestions-box"></div>
         <button id="confirm-selection-btn" type="button" class="btn-primary" disabled>Seçimi Onayla</button>
       </div>
 
       <div class="hints-box">
         <div class="hints-header">
-          <span>Ülkeye Özel İpuçları</span>
+          <span id="hints-title">Ülkeye Özel İpuçları</span>
           <button id="buy-hint-btn" type="button" class="btn-warning" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.8rem;">
-            İpucu Ver (-10p)
+            Ek İpucu Al (-10p)
           </button>
         </div>
         <ul id="hints-list" class="hint-list">
-          <li style="color: var(--muted);">Ülke belirlendiğinde ilk ücretsiz ve isimsiz ipucu açılır.</li>
+          <li style="color: var(--muted);">Ülke belirlendiğinde ilk ücretsiz ortak ipucu açılır.</li>
         </ul>
       </div>
 
       <div id="round-result-box" class="result-banner hidden"></div>
-      <button id="next-turn-btn" type="button" class="btn-primary hidden">Sıradaki Tura Geç</button>
 
       <ul id="live-scores-list" class="player-list" style="margin-top: 10px;"></ul>
       <p id="game-msg" class="msg-line"></p>
@@ -635,7 +611,7 @@
       firebase.initializeApp(firebaseConfig);
       const db = firebase.database();
 
-      const SESSION_KEY = "dunya_tahmin_session_v6";
+      const SESSION_KEY = "dunya_tahmin_session_v7";
 
       const CONTINENT_MARKERS = [
         { name: "Kuzey Amerika", lat: 46, lng: -102 },
@@ -702,66 +678,107 @@
         "Czechia": "Çekya"
       };
 
+      // Araştırma tabanlı, her ülkeye özgü ipuçları (Tarih, Sokak Lezzeti, Deniz/Balık Kültürü)
       const CLUE_BANK_BY_KEY = {
         "Turkey": [
-          "Sokaklarında limon sıkılarak yenen baharatlı pirinçli midye ve saray mutfağından kalma balık turşusu geleneğinin yaşatıldığı, iki kıtayı boğazlarla birbirine bağlayan ülke.",
-          "Deniz & Mutfak: Hamsi tava, buğulama ve meze sofralarıyla; kıyı şehirlerinde taze günlük balık geleneğiyle bilinir.",
-          "Tarih & Coğrafya: Karadeniz, Ege ve Akdeniz'e kıyısı olan; Hitit, Bizans ve Osmanlı mirasını barındıran yarımada."
+          "Sokaklarda limon sıkılarak sunulan baharatlı pirinçli midye ve kıyı sofralarının hamsi geleneğiyle tanınan, iki kıtayı boğazlarla bağlayan ülke.",
+          "Deniz & Balık: Karadeniz, Ege ve Akdeniz kıyılarında hamsi tava, buğulama ve günlük taze balık kültürü öne çıkar.",
+          "Tarih & Coğrafya: Hitit, Bizans ve Osmanlı uygarlıklarının izlerini taşıyan Anadolu ve Trakya coğrafyasıdır."
         ],
         "Italy": [
-          "Venedik'te tuzlu morina balığının (baccalà) krema kıvamına getirilip polenta veya ekmekle sunulduğu, pizza ve makarnanın memleketi çizme biçimli ülke.",
-          "Deniz & Mutfak: Adriyatik ve Tiren kıyılarında sardalya, hamsi, kalamar ve vongole makarnasıyla öne çıkar.",
-          "Tarih & Coğrafya: Roma uygarlığının beşiği; kuzeyde Alpler ve güneyde Akdeniz ile çevrilidir."
+          "Venedik'te tuzlu morina balığının (baccalà) krema kıvamına getirilip servis edildiği, pizza ve makarnanın memleketi çizme biçimli ülke.",
+          "Deniz & Balık: Adriyatik ve Tiren sularında sardalya, hamsi, kalamar ve vongole makarnasıyla bilinir.",
+          "Tarih & Coğrafya: Antik Roma mirasına sahip; kuzeyde Alpler ve güneyde Akdeniz ile çevrili yarımadadır."
         ],
         "Japan": [
-          "Edo döneminde hızlı şehir yaşamının sokak lezzeti olarak doğan el yapımı nigiri ve fermente balık geleneğinin (narezushi) yaşatıldığı ada ülkesi.",
-          "Deniz & Mutfak: Mevsimsel deniz ürünleri ('shun'), suşi, ramen ve taze balık kesim ustalıklarıyla tanınır.",
-          "Tarih & Coğrafya: Büyük Okyanus'un batısında dört ana ada üzerinde uzanır; karlı volkan zirvesiyle simgelenir."
+          "Edo döneminde şehir yaşamının hızlı sokak yemeği olarak doğan el yapımı nigiri ve fermente balık geleneğinin (narezushi) ülkesi.",
+          "Deniz & Balık: Mevsimsel deniz ürünleri ('shun'), suşi, ramen ve titiz balık kesim ustalıklarıyla ünlüdür.",
+          "Tarih & Coğrafya: Büyük Okyanus'un batısında dört ana ada üzerinde yer alır; karlı volkan zirvesiyle tanınır."
         ],
         "Brazil": [
-          "Sokaklarında peynirli manyok unu atıştırmalıkları (pão de queijo) ve tuzlanmış morina kroketleri (bolinhos de bacalhau) sevilen, Amazon havzasında binlerce balık türüne ev sahipliği yapan ülke.",
-          "Deniz & Mutfak: Kuzeyde nehir balıkları ve tucupi soslu lezzetler, kıyılarda ise Portekiz ve Afrika dokunuşlu yemekler görülür.",
+          "Sokaklarında peynirli manyok unu atıştırmalıkları (pão de queijo) ve tuzlanmış morina kroketleri sevilen, Amazon'da binlerce balık türüne sahip ülke.",
+          "Deniz & Balık: Amazon tatlı su balıkları ile Atlantik kıyısındaki deniz mahsulü/morina lezzetleri bir arada görülür.",
           "Tarih & Coğrafya: Güney Amerika'nın en geniş ülkesi; Atlas Okyanusu kıyısında tropikal iklime sahiptir."
         ],
         "Spain": [
-          "Endülüs'te şarap bardaklarının üzerini kapatma geleneğinden doğan tapas ve pintxos kültürüyle, sahillerde kızarmış balık ve konserve deniz ürünleriyle ünlü ülke.",
-          "Deniz & Mutfak: Paella, salamura sardalya/hamsi ve sıcak-soğuk küçük paylaşım tabaklarıyla bilinir.",
-          "Tarih & Coğrafya: İber Yarımadası'nda yer alır; Akdeniz ve Atlas Okyanusu kıyıları bulunur."
+          "Endülüs'te şarap bardaklarının üzerini kapatma geleneğinden doğan tapas/pintxos ve kızarmış kıyı balıklarıyla bilinen ülke.",
+          "Deniz & Balık: Paella, salamura sardalya/hamsi ve taze Akdeniz-Atlas deniz ürünleriyle tanınır.",
+          "Tarih & Coğrafya: İber Yarımadası'nda yer alır; hem Atlas Okyanusu hem Akdeniz kıyısı bulunur."
         ],
         "France": [
-          "Marsilya balıkçılarının satılmayan kayalık deniz ürünlerinden çıkardığı safranlı ve sarımsaklı balık yahnisi (bouillabaisse) ile kruvasan ve peynir kültürünün ülkesi.",
-          "Deniz & Mutfak: Atlantik ve Akdeniz kıyılarında istiridye, midye, kalkan ve deniz mahsulü çorbalarıyla tanınır.",
-          "Tarih & Coğrafya: Batı Avrupa'da yer alır; tarihi liman kentleri ve geniş tarım ovalarına sahiptir."
+          "Marsilya balıkçılarının satılmayan kayalık deniz ürünlerinden yaptığı safranlı balık yahnisi (bouillabaisse) ile kruvasan ve peynir kültürünün ülkesi.",
+          "Deniz & Balık: Atlantik ve Akdeniz kıyılarında istiridye, midye, kalkan ve deniz mahsulü çorbalarıyla öne çıkar.",
+          "Tarih & Coğrafya: Batı Avrupa'da yer alır; tarihi liman kentleri, nehir vadileri ve geniş tarım ovalarına sahiptir."
         ],
         "Greece": [
-          "Antik çağdan beri paylaşım kültürünün simgesi olan meze sofralarında ızgara ahtapot, kalamar tava ve fava ile tanınan ada ve yarımada ülkesi.",
-          "Deniz & Mutfak: Ege ve İyon denizlerinden çıkan taze balıklar, zeytinyağlılar ve tarama/cacık eşlikçileri öne çıkar.",
-          "Tarih & Coğrafya: Antik Yunan ve Bizans izleri taşıyan, yüzlerce adaya sahip güneydoğu Avrupa ülkesi."
+          "Antik çağdan beri meze sofralarında ızgara ahtapot, kalamar tava ve fava ile tanınan ada ve yarımada ülkesi.",
+          "Deniz & Balık: Ege ve İyon denizlerinden çıkan taze balıklar, zeytinyağlılar ve tarama/cacık eşlikçileriyle bilinir.",
+          "Tarih & Coğrafya: Antik Yunan ve Bizans mirası taşıyan, çok sayıda adaya sahip güneydoğu Avrupa ülkesi."
         ],
         "Morocco": [
-          "3.000 kilometreyi aşan kıyılarıyla sardalya ihracatında öne çıkan; sokaklarında kuskus, tajin ve nane çayı ile tanınan kuzeybatı Afrika ülkesi.",
-          "Deniz & Mutfak: Kıyılarda sardalya, kılıç balığı, dil balığı ve baharatlı balık yemekleri yaygın tüketilir.",
+          "3.000 km'yi aşan kıyılarıyla sardalya ihracatında öne çıkan; sokaklarında kuskus, tajin ve nane çayı ile tanınan kuzeybatı Afrika ülkesi.",
+          "Deniz & Balık: Kıyılarda sardalya, kılıç balığı, dil balığı ve baharatlı balık yemekleri yaygın tüketilir.",
           "Tarih & Coğrafya: Atlas Dağları ile Atlas Okyanusu ve Akdeniz kıyıları arasında uzanır."
         ],
         "Norway": [
           "Taş Devri'nden bu yana balıkçılık ve deniz ticaretiyle şekillenen; kurutulmuş/tuzlanmış morina ve fiyort somonuyla dünyaca tanınan kuzey ülkesi.",
-          "Deniz & Mutfak: Soğuk ve berrak kuzey sularından gelen somon, morina ve kabuklu deniz ürünleriyle öne çıkar.",
+          "Deniz & Balık: Soğuk ve berrak kuzey sularından gelen somon, morina ve kabuklu deniz ürünleriyle öne çıkar.",
           "Tarih & Coğrafya: Derin fiyortları, dik kıyıları ve kuzey ışıklarıyla bilinen İskandinav ülkesi."
         ],
         "Argentina": [
-          "Pampa ovalarının gaucho geleneğinden doğan açık ateş et kültürü (asado) ve Patagonya kıyılarında ahtapot/örümcek yengeçli empanadalarıyla bilinen ülke.",
-          "Deniz & Mutfak: Güney kıyılarında deniz ürünlü börekler, iç kesimlerde ise et ve yerba mate çayı öne çıkar.",
-          "Tarih & Coğrafya: Güney Amerika'nın güneyinde, And Dağları ile Atlas Okyanusu arasında uzanır."
+          "Pampa ovalarının gaucho geleneğinden doğan açık ateş et kültürü (asado) ve Patagonya kıyılarında deniz ürünlü empanadalarıyla bilinen ülke.",
+          "Deniz & Balık: Güney kıyılarında ahtapot/deniz ürünlü börekler, iç kesimlerde ise et ve yerba mate çayı öne çıkar.",
+          "Tarih & Coğrafya: Güney Amerika'nın güneyinde, And Dağları ile Atlas Okyanusu arasında yer alır."
         ],
         "India": [
-          "Sokak baharatları, köri çeşitleri ve kıyı şeridinde hindistan cevizi sütü ile yaprakta buğulanan balıklarıyla (Kerala, Goa ve Bengal mutfakları) tanınan ülke.",
-          "Deniz & Mutfak: Kıyı bölgelerinde baharatlı balık köri yemekleri, karides ve mevsimsel hilsa balığı önemlidir.",
+          "Sokak baharatları, köri çeşitleri ve kıyı şeridinde hindistan cevizi sütü ile yaprakta buğulanan balıklarıyla tanınan ülke.",
+          "Deniz & Balık: Kerala, Goa ve Bengal kıyılarında baharatlı balık köri yemekleri, karides ve hilsa balığı öne çıkar.",
           "Tarih & Coğrafya: Güney Asya'da yer alır; kuzeyde yüksek dağ silsilesi ve güneyde Hint Okyanusu ile çevrilidir."
         ],
         "Egypt": [
-          "Sokak tezgahlarından yayılan mercimek, pirinç, makarna ve nohutlu kuşari ile Nil kıyısında ızgara/kızarmış tatlı su balıkları ve feseekh geleneğinin ülkesi.",
-          "Deniz & Mutfak: Nil balıkları (tilapia, yayın, levrek) ile Akdeniz/Kızıldeniz kıyılarında deniz mahsulleri tüketilir.",
+          "Sokak tezgahlarından yayılan mercimek, pirinç, makarna ve nohutlu kuşari ile Nil kıyısında tatlı su balıkları ve feseekh geleneğinin ülkesi.",
+          "Deniz & Balık: Nil balıkları (tilapia, yayın, levrek) ile Akdeniz/Kızıldeniz kıyılarında deniz ürünleri tüketilir.",
           "Tarih & Coğrafya: Firavun uygarlığının ve Nil vadisinin kalbinde yer alan kuzeydoğu Afrika ülkesi."
+        ],
+        "Mexico": [
+          "Baja kıyılarında mısır tortillasına sarılan kızarmış/ızgara karidesli takolar ve maden işçilerinin pratik sokak takolarıyla ünlü ülke.",
+          "Deniz & Balık: Pasifik ve Meksika Körfezi kıyılarında karides, ceviche, kurutulmuş karides (camarones secos) ve balık takoları öne çıkar.",
+          "Tarih & Coğrafya: Aztek ve Maya mirası taşıyan; kuzeyde ABD, güneyde Orta Amerika ile komşu Kuzey Amerika ülkesidir."
+        ],
+        "South Korea": [
+          "Joseon saray mutfağından sokak tezgahlarına uzanan pirinç kekli (tteokbokki) ve balık kekli (eomuk) atıştırmalıklarıyla tanınan yarımada ülkesi.",
+          "Deniz & Balık: Deniz yosunu, balık keki, deniz mahsullü güveçler ve taze kıyı balıkları günlük mutfakta önemli yer tutar.",
+          "Tarih & Coğrafya: Doğu Asya'da yarımadanın güneyinde yer alır; Sarı Deniz ve Doğu Denizi ile çevrilidir."
+        ],
+        "Thailand": [
+          "1940'larda sokak tezgahlarında hızlı hazırlanan pirinç eriştesi (pad thai) ve tatlı-ekşi-acı dengesiyle dünyaca bilinen Güneydoğu Asya ülkesi.",
+          "Deniz & Balık: Balık sosu, karides, kalamar ve taze deniz ürünleriyle hazırlanan sokak tabakları çok yaygındır.",
+          "Tarih & Coğrafya: Çao Praya havzası ve Andaman/Siam kıyıları arasında uzanan tropikal iklime sahip ülkedir."
+        ],
+        "Switzerland": [
+          "Yüksek dağ meralarında yaz sütünü kışa saklamak için kazanlarda yapılan peynirler (Gruyère, Raclette, Emmentaler) ve çikolatasıyla tanınan ülke.",
+          "Deniz & Balık: Denize kıyısı olmasa da Cenevre, Zürih ve Luzern gibi buzul göllerinden çıkan alabalık ve levrek/perch yemekleri görülür.",
+          "Tarih & Coğrafya: Orta Avrupa'da Alplerin kalbinde yer alır; dört resmi dili ve yüksek dağ geçitleriyle bilinir."
+        ],
+        "Portugal": [
+          "Denizcilik çağından kalma tuzlanmış morina (bacalhau) tarifleri ve sokak fırınlarının kremalı tartlarıyla (pastéis de nata) ünlü ülke.",
+          "Deniz & Balık: Atlantik kıyısında ızgara sardalya, morina kroketi ve yüzlerce farklı morina yemeği kültürüyle tanınır.",
+          "Tarih & Coğrafya: İber Yarımadası'nın batısında, geniş Atlas Okyanusu kıyısına sahip Avrupa ülkesidir."
+        ],
+        "Sweden": [
+          "16. yüzyıldan bu yana kuzey kıyılarında fermente edilen ringa balığı (surströmming) ve salamura ringa sofralarıyla bilinen kuzey ülkesi.",
+          "Deniz & Balık: Baltık ve Kuzey Denizi kıyılarında ringa, somon ve karides günlük ve bayram sofralarının temelidir.",
+          "Tarih & Coğrafya: İskandinav Yarımadası'nın doğusunda yer alır; binlerce adası ve sık ormanlarıyla tanınır."
+        ],
+        "Indonesia": [
+          "Cava kökenli kömür ateşinde şiş kebabın (sate) sokaklardan tüm adalara yayıldığı, binlerce adadan oluşan takımada ülkesi.",
+          "Deniz & Balık: Hint ve Pasifik okyanusları arasındaki adalarda karides, süt balığı ve baharatlı deniz ürünleri tüketilir.",
+          "Tarih & Coğrafya: Ekvator kuşağında uzanan, volkanik adaları ve zengin ticaret tarihiyle bilinen Güneydoğu Asya ülkesidir."
+        ],
+        "Peru": [
+          "Narenciye suyu, acı biber, soğan ve kişnişle hazırlanan taze balığın (ceviche) binlerce yıllık kıyı geleneğiyle tanınan Güney Amerika ülkesi.",
+          "Deniz & Balık: Soğuk Humboldt Akıntısı sayesinde çok zengin olan Pasifik sularından gelen taze balıklar ve deniz mahsulleri öne çıkar.",
+          "Tarih & Coğrafya: İnka mirasına sahip; batıda Pasifik kıyısı, iç kesimlerde And Dağları ve Amazon yağmur ormanları bulunur."
         ]
       };
 
@@ -769,6 +786,7 @@
 
       let roomRef = null;
       let botTimer = null;
+      let autoAdvanceTimer = null;
       let leafletMap = null;
       let geoJsonLayer = null;
       let distanceLineLayer = null;
@@ -786,6 +804,8 @@
         code: "",
         hostId: "",
         status: "lobby", // "lobby" | "playing" | "ended"
+        gameMode: "turn_pick", // "turn_pick" | "free_for_all"
+        difficulty: "normal", // "easy" | "normal" | "hard"
         players: [],
         roundsPerPlayer: 2,
         totalTurns: 2,
@@ -795,8 +815,11 @@
         phase: "picking", // "picking" | "guessing" | "revealed"
         targetGeoName: "",
         targetTrName: "",
+        targetContinent: "",
         targetLatLng: null,
         extraHintsCount: 0,
+        playerExtraHints: {},
+        playerGuesses: {},
         guessGeoName: "",
         guessTrName: "",
         guessLatLng: null,
@@ -821,13 +844,16 @@
       const playerCount = document.getElementById("player-count");
       const lobbyPlayers = document.getElementById("lobby-players");
       const addBotBtn = document.getElementById("add-bot-btn");
+      const gameModeSelect = document.getElementById("game-mode-select");
+      const difficultySelect = document.getElementById("difficulty-select");
       const roundsPerPlayerSelect = document.getElementById("rounds-per-player-select");
       const startGameBtn = document.getElementById("start-game-btn");
       const leaveRoomBtn = document.getElementById("leave-room-btn");
       const lobbyNote = document.getElementById("lobby-note");
 
-      const guesserNameEl = document.getElementById("guesser-name");
-      const pickerNameEl = document.getElementById("picker-name");
+      const modeDiffEl = document.getElementById("mode-diff-el");
+      const roleEl = document.getElementById("role-el");
+      const continentInfoEl = document.getElementById("continent-info-el");
       const potentialPtsEl = document.getElementById("potential-pts-el");
       const secretBanner = document.getElementById("secret-banner");
       const selectedCountryTag = document.getElementById("selected-country-tag");
@@ -841,10 +867,10 @@
       const suggestionsBox = document.getElementById("suggestions-box");
       const confirmSelectionBtn = document.getElementById("confirm-selection-btn");
 
+      const hintsTitle = document.getElementById("hints-title");
       const buyHintBtn = document.getElementById("buy-hint-btn");
       const hintsList = document.getElementById("hints-list");
       const roundResultBox = document.getElementById("round-result-box");
-      const nextTurnBtn = document.getElementById("next-turn-btn");
       const liveScoresList = document.getElementById("live-scores-list");
       const gameMsg = document.getElementById("game-msg");
 
@@ -892,12 +918,39 @@
         return TR_NAME_MAP[geoName] || geoName || "Bilinmeyen Ülke";
       }
 
+      function inferContinent(latLng, geoName) {
+        if (geoName === "Brazil" || geoName === "Argentina" || geoName === "Peru" || geoName === "Chile" || geoName === "Colombia") {
+          return "Güney Amerika";
+        }
+        if (geoName === "Mexico" || geoName === "Canada" || geoName === "United States of America") {
+          return "Kuzey Amerika";
+        }
+        if (geoName === "Egypt" || geoName === "Morocco" || geoName === "Nigeria" || geoName === "Kenya" || geoName === "South Africa" || geoName === "Algeria" || geoName === "Tunisia") {
+          return "Afrika";
+        }
+        if (geoName === "Japan" || geoName === "South Korea" || geoName === "Thailand" || geoName === "Indonesia" || geoName === "India" || geoName === "China" || geoName === "Vietnam" || geoName === "Saudi Arabia" || geoName === "Iran" || geoName === "Turkey") {
+          return "Asya";
+        }
+        if (geoName === "Australia" || geoName === "New Zealand") {
+          return "Okyanusya";
+        }
+        if (latLng) {
+          if (latLng.lat < -58) return "Antarktika";
+          if (latLng.lat < -12 && latLng.lng < -32) return "Güney Amerika";
+          if (latLng.lat >= 15 && latLng.lng < -25) return "Kuzey Amerika";
+          if (latLng.lat < 36 && latLng.lng > -20 && latLng.lng < 55) return "Afrika";
+          if (latLng.lat < -10 && latLng.lng >= 110) return "Okyanusya";
+          if (latLng.lng > 40 && latLng.lat > 10) return "Asya";
+        }
+        return "Avrupa";
+      }
+
       function isHost() {
         return Boolean(localUi.myId && room.hostId === localUi.myId);
       }
 
       function isSoloMode() {
-        return (room.players || []).length === 1;
+        return room.gameMode === "turn_pick" && (room.players || []).length === 1;
       }
 
       function getGuesser() {
@@ -905,8 +958,19 @@
       }
 
       function getPicker() {
-        if (!room.players || room.players.length <= 1) return null;
+        if (room.gameMode !== "turn_pick" || !room.players || room.players.length <= 1) return null;
         return room.players[room.pickerIndex % room.players.length] || null;
+      }
+
+      function getMaxExtraHints() {
+        return room.difficulty === "hard" ? 1 : 2;
+      }
+
+      function getMyExtraHintsCount() {
+        if (room.gameMode === "free_for_all") {
+          return Math.max(0, Number((room.playerExtraHints && room.playerExtraHints[localUi.myId]) || 0));
+        }
+        return Math.max(0, Number(room.extraHintsCount) || 0);
       }
 
       function makeCode() {
@@ -924,8 +988,13 @@
         if (botTimer) { clearTimeout(botTimer); botTimer = null; }
       }
 
+      function clearAutoAdvanceTimer() {
+        if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+      }
+
       function disconnectRoom() {
         clearBotTimer();
+        clearAutoAdvanceTimer();
         if (roomRef) { roomRef.off(); roomRef = null; }
       }
 
@@ -996,9 +1065,9 @@
           return bank.map(function (c) { return sanitizeClueText(c, geoName, trName); });
         }
         return [
-          sanitizeClueText("Kendi kıtasında belirgin kıyı veya sınır hattına sahip; yerel sokak lezzetleri ve mevsimsel balık/tarım kültürüyle tanınan ülke.", geoName, trName),
-          sanitizeClueText("Deniz & Mutfak: Bölgesel deniz ürünlerini ve yerel baharat/ot geleneklerini birleştiren bir mutfağa sahiptir.", geoName, trName),
-          sanitizeClueText("Tarih & Coğrafya: Farklı dönemlerin izlerini taşıyan, kendine özgü iklim kuşağında yer alan bir coğrafyadır.", geoName, trName)
+          sanitizeClueText("Kendi kıtasında belirgin kıyı veya sınır hattına sahip; sokak lezzetleri ve deniz/balık kültürüyle tanınan ülke.", geoName, trName),
+          sanitizeClueText("Deniz & Balık: Kıyı veya iç sularındaki balık/deniz ürünlerini yerel baharatlarla buluşturan bir mutfağı vardır.", geoName, trName),
+          sanitizeClueText("Tarih & Coğrafya: Farklı dönemlerin izlerini taşıyan, kendine özgü iklim kuşağında yer alan bir ülkedir.", geoName, trName)
         ];
       }
 
@@ -1010,13 +1079,20 @@
         const pool = curatedMatches.length > 0 ? curatedMatches : countryFeatureList;
         if (pool.length > 0) {
           const item = pool[Math.floor(Math.random() * pool.length)];
+          const ll = item.latLng || { lat: 25, lng: 20 };
           return {
             geoName: item.geoName,
             trName: item.trName,
-            latLng: item.latLng || { lat: 25, lng: 20 }
+            continent: inferContinent(ll, item.geoName),
+            latLng: ll
           };
         }
-        return { geoName: "Turkey", trName: "Türkiye", latLng: { lat: 39.0, lng: 35.0 } };
+        return {
+          geoName: "Turkey",
+          trName: "Türkiye",
+          continent: "Asya",
+          latLng: { lat: 39.0, lng: 35.0 }
+        };
       }
 
       function applyCountrySelection(item) {
@@ -1045,59 +1121,79 @@
         geoJsonLayer.eachLayer(function (layer) {
           const gName = layer._countryGeoName;
           let style = {
-            color: "#f8fafc",
-            weight: 1,
+            color: "rgba(255, 255, 255, 0.72)",
+            weight: 0.65,
             fillColor: "#fde68a",
-            fillOpacity: 0.14
+            fillOpacity: 0.08
           };
 
           if (room.phase === "revealed") {
+            const myGuess = room.gameMode === "free_for_all"
+              ? ((room.playerGuesses && room.playerGuesses[localUi.myId]) || null)
+              : (room.guessGeoName ? { geoName: room.guessGeoName, distKm: room.lastDistanceKm || 5000 } : null);
+
             if (gName === room.targetGeoName) {
-              style = { color: "#ffffff", weight: 2.5, fillColor: "#10b981", fillOpacity: 0.65 };
-            } else if (gName === room.guessGeoName) {
-              const heat = getHeatColor(room.lastDistanceKm || 5000, room.guessGeoName === room.targetGeoName);
-              style = { color: "#ffffff", weight: 2.2, fillColor: heat, fillOpacity: 0.6 };
+              style = { color: "#ffffff", weight: 1.6, fillColor: "#10b981", fillOpacity: 0.58 };
+            } else if (myGuess && gName === myGuess.geoName) {
+              const heat = getHeatColor(myGuess.distKm || 5000, myGuess.geoName === room.targetGeoName);
+              style = { color: "#ffffff", weight: 1.4, fillColor: heat, fillOpacity: 0.52 };
             }
           } else if (gName === localUi.selectedGeoName) {
-            style = { color: "#ffffff", weight: 2.4, fillColor: "#38bdf8", fillOpacity: 0.55 };
+            style = { color: "#ffffff", weight: 1.5, fillColor: "#38bdf8", fillOpacity: 0.45 };
           }
           layer.setStyle(style);
         });
 
         clearDistanceOverlay();
 
-        if (room.phase === "revealed" && room.targetLatLng && room.guessLatLng && leafletMap) {
-          const isExact = room.guessGeoName === room.targetGeoName;
-          const dist = Number(room.lastDistanceKm) || 0;
-          const lineColor = getHeatColor(dist, isExact);
+        if (room.phase === "revealed" && room.targetLatLng && leafletMap) {
+          let lineFrom = null;
+          let dist = 0;
+          let isExact = false;
 
-          distanceLineLayer = L.polyline(
-            [
-              [room.guessLatLng.lat, room.guessLatLng.lng],
-              [room.targetLatLng.lat, room.targetLatLng.lng]
-            ],
-            { color: lineColor, weight: 3.5, dashArray: "7 6" }
-          ).addTo(leafletMap);
+          if (room.gameMode === "free_for_all") {
+            const myG = room.playerGuesses && room.playerGuesses[localUi.myId];
+            if (myG && myG.latLng) {
+              lineFrom = myG.latLng;
+              dist = Number(myG.distKm) || 0;
+              isExact = myG.geoName === room.targetGeoName;
+            }
+          } else if (room.guessLatLng) {
+            lineFrom = room.guessLatLng;
+            dist = Number(room.lastDistanceKm) || 0;
+            isExact = room.guessGeoName === room.targetGeoName;
+          }
 
-          const midLat = (room.guessLatLng.lat + room.targetLatLng.lat) / 2;
-          const midLng = (room.guessLatLng.lng + room.targetLatLng.lng) / 2;
-          const labelText = isExact ? "0 km (Tam İsabet)" : ("~" + dist + " km");
+          if (lineFrom) {
+            const lineColor = getHeatColor(dist, isExact);
+            distanceLineLayer = L.polyline(
+              [
+                [lineFrom.lat, lineFrom.lng],
+                [room.targetLatLng.lat, room.targetLatLng.lng]
+              ],
+              { color: lineColor, weight: 2.5, dashArray: "6 5" }
+            ).addTo(leafletMap);
 
-          distanceLabelMarker = L.marker([midLat, midLng], {
-            interactive: false,
-            opacity: 0,
-            icon: L.divIcon({
-              className: "distance-anchor",
-              html: "",
-              iconSize: [0, 0]
+            const midLat = (lineFrom.lat + room.targetLatLng.lat) / 2;
+            const midLng = (lineFrom.lng + room.targetLatLng.lng) / 2;
+            const labelText = isExact ? "0 km (Tam İsabet)" : ("~" + dist + " km");
+
+            distanceLabelMarker = L.marker([midLat, midLng], {
+              interactive: false,
+              opacity: 0,
+              icon: L.divIcon({
+                className: "distance-anchor",
+                html: "",
+                iconSize: [0, 0]
+              })
             })
-          })
-            .bindTooltip(labelText, {
-              permanent: true,
-              direction: "center",
-              className: "distance-badge-label"
-            })
-            .addTo(leafletMap);
+              .bindTooltip(labelText, {
+                permanent: true,
+                direction: "center",
+                className: "distance-badge-label"
+              })
+              .addTo(leafletMap);
+          }
         }
       }
 
@@ -1145,7 +1241,12 @@
             countryFeatureList = [];
             geoJsonLayer = L.geoJSON(geojson, {
               style: function () {
-                return { color: "#f8fafc", weight: 1, fillColor: "#fde68a", fillOpacity: 0.14 };
+                return {
+                  color: "rgba(255, 255, 255, 0.72)",
+                  weight: 0.65,
+                  fillColor: "#fde68a",
+                  fillOpacity: 0.08
+                };
               },
               onEachFeature: function (feature, layer) {
                 const gName =
@@ -1166,18 +1267,24 @@
 
                 layer.on("mouseover", function () {
                   if (gName !== localUi.selectedGeoName) {
-                    layer.setStyle({ weight: 2, fillOpacity: 0.34 });
+                    layer.setStyle({ weight: 1.2, fillOpacity: 0.24 });
                   }
                 });
                 layer.on("mouseout", function () {
                   refreshMapStyles();
                 });
                 layer.on("click", function (e) {
-                  const guesser = getGuesser();
-                  const picker = getPicker();
-                  const canPick = room.phase === "picking" && !isSoloMode() && picker && picker.id === localUi.myId;
-                  const canGuess = room.phase === "guessing" && guesser && guesser.id === localUi.myId;
-                  if (!canPick && !canGuess) return;
+                  if (room.phase === "revealed") return;
+                  if (room.gameMode === "free_for_all") {
+                    const alreadyGuessed = Boolean(room.playerGuesses && room.playerGuesses[localUi.myId]);
+                    if (room.phase !== "guessing" || alreadyGuessed) return;
+                  } else {
+                    const guesser = getGuesser();
+                    const picker = getPicker();
+                    const canPick = room.phase === "picking" && !isSoloMode() && picker && picker.id === localUi.myId;
+                    const canGuess = room.phase === "guessing" && guesser && guesser.id === localUi.myId;
+                    if (!canPick && !canGuess) return;
+                  }
 
                   const clickedPt = e.latlng ? { lat: e.latlng.lat, lng: e.latlng.lng } : entry.latLng;
                   countryTypeInput.value = trName;
@@ -1237,8 +1344,115 @@
         if (exact) applyCountrySelection(exact);
       });
 
+      function advanceToNextTurnOrEnd() {
+        if (!isHost() || room.status !== "playing") return;
+        if (room.turnNumber >= room.totalTurns) {
+          pushUpdate({ status: "ended" });
+          return;
+        }
+        const nextTurn = room.turnNumber + 1;
+        const nextGuesserIdx = (room.guesserIndex + 1) % room.players.length;
+        const nextPickerIdx = room.players.length > 1 ? ((nextGuesserIdx + 1) % room.players.length) : 0;
+
+        if (room.gameMode === "free_for_all") {
+          const picked = pickRandomGeoCountry();
+          pushUpdate({
+            turnNumber: nextTurn,
+            guesserIndex: nextGuesserIdx,
+            pickerIndex: 0,
+            phase: "guessing",
+            targetGeoName: picked.geoName,
+            targetTrName: picked.trName,
+            targetContinent: picked.continent,
+            targetLatLng: picked.latLng,
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {},
+            guessGeoName: "",
+            guessTrName: "",
+            guessLatLng: null,
+            lastDistanceKm: null,
+            lastDirection: "",
+            lastEarnedPts: 0
+          });
+        } else {
+          pushUpdate({
+            turnNumber: nextTurn,
+            guesserIndex: nextGuesserIdx,
+            pickerIndex: nextPickerIdx,
+            phase: "picking",
+            targetGeoName: "",
+            targetTrName: "",
+            targetContinent: "",
+            targetLatLng: null,
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {},
+            guessGeoName: "",
+            guessTrName: "",
+            guessLatLng: null,
+            lastDistanceKm: null,
+            lastDirection: "",
+            lastEarnedPts: 0
+          });
+        }
+      }
+
+      function scheduleAutoAdvanceIfHost() {
+        clearAutoAdvanceTimer();
+        if (!isHost() || room.status !== "playing" || room.phase !== "revealed") return;
+        autoAdvanceTimer = setTimeout(function () {
+          advanceToNextTurnOrEnd();
+        }, 3200);
+      }
+
+      function handleBotsInFreeForAll() {
+        if (!isHost() || room.status !== "playing" || room.gameMode !== "free_for_all" || room.phase !== "guessing") return;
+        const guesses = room.playerGuesses || {};
+        const pendingBots = room.players.filter(function (p) { return p.isBot && !guesses[p.id]; });
+        if (pendingBots.length === 0) return;
+
+        clearBotTimer();
+        botTimer = setTimeout(function () {
+          if (!isHost() || room.status !== "playing" || room.gameMode !== "free_for_all" || room.phase !== "guessing") return;
+          const currentGuesses = Object.assign({}, room.playerGuesses || {});
+          let updatedPlayers = room.players.slice();
+
+          pendingBots.forEach(function (bot) {
+            const rnd = pickRandomGeoCountry();
+            const dist = haversineKm(room.targetLatLng, rnd.latLng);
+            const botHints = Math.max(0, Number((room.playerExtraHints && room.playerExtraHints[bot.id]) || 0));
+            const earned = computePoints(room.targetGeoName, rnd.geoName, room.targetLatLng, rnd.latLng, botHints);
+
+            currentGuesses[bot.id] = {
+              geoName: rnd.geoName,
+              trName: rnd.trName,
+              latLng: rnd.latLng,
+              distKm: dist,
+              earnedPts: earned
+            };
+            updatedPlayers = updatedPlayers.map(function (pl) {
+              if (pl.id !== bot.id) return pl;
+              return Object.assign({}, pl, { score: (Number(pl.score) || 0) + earned });
+            });
+          });
+
+          const allDone = updatedPlayers.every(function (pl) { return Boolean(currentGuesses[pl.id]); });
+          pushUpdate({
+            playerGuesses: currentGuesses,
+            players: updatedPlayers,
+            phase: allDone ? "revealed" : "guessing"
+          });
+        }, 700);
+      }
+
       function autoAssignTargetIfSoloOrBot() {
-        if (!isHost() || room.status !== "playing" || room.phase !== "picking") return;
+        if (!isHost() || room.status !== "playing") return;
+        if (room.gameMode === "free_for_all") {
+          handleBotsInFreeForAll();
+          return;
+        }
+        if (room.phase !== "picking") return;
         const picker = getPicker();
         if (isSoloMode() || (picker && picker.isBot)) {
           clearBotTimer();
@@ -1248,11 +1462,14 @@
             pushUpdate({
               targetGeoName: picked.geoName,
               targetTrName: picked.trName,
+              targetContinent: picked.continent,
               targetLatLng: picked.latLng,
               phase: "guessing",
-              extraHintsCount: 0
+              extraHintsCount: 0,
+              playerExtraHints: {},
+              playerGuesses: {}
             });
-          }, 600);
+          }, 550);
         }
       }
 
@@ -1261,7 +1478,14 @@
         el.classList.remove("hidden");
       }
 
+      function formatDifficulty(diff) {
+        if (diff === "easy") return "Kolay";
+        if (diff === "hard") return "Zor";
+        return "Normal";
+      }
+
       function renderLobby() {
+        clearAutoAdvanceTimer();
         showScreen(lobbyScreen);
         const host = isHost();
         statusBadge.textContent = host ? "Lobi (Kurucu)" : "Lobi";
@@ -1302,16 +1526,25 @@
         });
 
         addBotBtn.disabled = !host;
+        gameModeSelect.value = room.gameMode;
+        gameModeSelect.disabled = !host;
+        difficultySelect.value = room.difficulty;
+        difficultySelect.disabled = !host;
         roundsPerPlayerSelect.value = String(room.roundsPerPlayer);
         roundsPerPlayerSelect.disabled = !host;
 
         startGameBtn.classList.toggle("hidden", !host);
         startGameBtn.disabled = !(host && room.players.length >= 1);
-        lobbyNote.textContent = !host
-          ? "Tur ayarları kurucu tarafından yapılır. Başlaması bekleniyor..."
-          : room.players.length === 1
+
+        if (!host) {
+          lobbyNote.textContent = "Mod, zorluk ve tur ayarları kurucu tarafından seçilir.";
+        } else if (room.gameMode === "free_for_all") {
+          lobbyNote.textContent = "Herkes Tek Başına: Herkes 100 puanla başlar, ortak ilk ipucu açılır, herkes kendi tahminini ve özel ipucunu seçer.";
+        } else {
+          lobbyNote.textContent = room.players.length === 1
             ? "Tek başına oynayabilirsin veya arkadaş/bot ekleyebilirsin."
-            : "1. oyuncu tahmin ederken 2. oyuncu seçer; sonraki tur sıra döner.";
+            : "Sıralı Seç & Tahmin: Seçen kişi ülke belirler, sıradaki oyuncu tahmin eder.";
+        }
       }
 
       function renderGame() {
@@ -1319,91 +1552,160 @@
         initMapIfNeeded();
         statusBadge.textContent = "Tur " + room.turnNumber + "/" + room.totalTurns;
 
-        const guesser = getGuesser();
-        const picker = getPicker();
-        guesserNameEl.textContent = guesser ? guesser.name : "-";
-        pickerNameEl.textContent = isSoloMode() ? "Sistem (Rastgele)" : (picker ? picker.name : "-");
+        const isFfa = room.gameMode === "free_for_all";
+        modeDiffEl.textContent = (isFfa ? "Herkes Tek" : "Sıralı") + " · " + formatDifficulty(room.difficulty);
 
-        const extraCount = Math.max(0, Number(room.extraHintsCount) || 0);
-        const potentialPts = Math.max(10, 100 - extraCount * 10);
+        const showContinent = room.difficulty === "easy";
+        continentInfoEl.textContent = showContinent ? (room.targetContinent || "Seçiliyor...") : "Gizli";
+
+        const myHints = getMyExtraHintsCount();
+        const maxExtra = getMaxExtraHints();
+        const potentialPts = Math.max(10, 100 - myHints * 10);
         potentialPtsEl.textContent = potentialPts + "p";
 
-        const iAmPicker = Boolean(!isSoloMode() && picker && picker.id === localUi.myId);
-        const iAmGuesser = Boolean(guesser && guesser.id === localUi.myId);
+        if (isFfa) {
+          const myG = room.playerGuesses && room.playerGuesses[localUi.myId];
+          roleEl.textContent = myG ? "Tahmin Verildi" : "Tahmin Sırası";
 
-        if ((iAmPicker && room.targetTrName) || room.phase === "revealed") {
-          secretBanner.classList.remove("hidden");
-          secretBanner.textContent =
-            room.phase === "revealed"
-              ? ("Hedef: " + room.targetTrName + " | Tahminin: " + room.guessTrName)
-              : ("Gizli Hedefin: " + room.targetTrName + " (Yalnızca sen görüyorsun)");
-        } else {
-          secretBanner.classList.add("hidden");
-        }
+          if (room.phase === "revealed") {
+            secretBanner.classList.remove("hidden");
+            secretBanner.textContent = "Hedef Ülke: " + room.targetTrName + " (Sonraki tura otomatik geçiliyor...)";
+          } else {
+            secretBanner.classList.add("hidden");
+          }
 
-        if (room.phase === "picking" && iAmPicker) {
-          interactiveInputPanel.classList.remove("hidden");
-          countryInputLabel.textContent = "Seçeceğin Gizli Ülkeyi Yaz veya Haritaya Dokun";
-          confirmSelectionBtn.textContent = "Gizli Hedef Olarak Seç";
-          confirmSelectionBtn.disabled = !localUi.selectedGeoName;
-        } else if (room.phase === "guessing" && iAmGuesser) {
-          interactiveInputPanel.classList.remove("hidden");
-          countryInputLabel.textContent = "Tahmin Ettiğin Ülkeyi Yaz veya Haritaya Dokun";
-          confirmSelectionBtn.textContent = "Tahmini Gönder";
-          confirmSelectionBtn.disabled = !localUi.selectedGeoName;
-        } else {
-          interactiveInputPanel.classList.add("hidden");
-        }
+          if (room.phase === "guessing" && !myG) {
+            interactiveInputPanel.classList.remove("hidden");
+            countryInputLabel.textContent = "Hedef Ülkeyi Tahmin Et (Haritaya Dokun veya Yaz)";
+            confirmSelectionBtn.textContent = "Tahminimi Gönder";
+            confirmSelectionBtn.disabled = !localUi.selectedGeoName;
+          } else {
+            interactiveInputPanel.classList.add("hidden");
+          }
 
-        if (room.phase === "revealed") {
-          roundResultBox.classList.remove("hidden");
-          const exact = room.guessGeoName === room.targetGeoName;
-          roundResultBox.textContent =
-            (exact ? "Tam İsabet! " : "Mesafe: ~" + room.lastDistanceKm + " km (" + (room.lastDirection || "") + ") — ") +
-            (guesser ? guesser.name : "Oyuncu") + " +" + room.lastEarnedPts + " puan kazandı.";
-          nextTurnBtn.classList.toggle("hidden", !isHost());
-        } else {
-          roundResultBox.classList.add("hidden");
-          nextTurnBtn.classList.add("hidden");
-        }
-
-        hintsList.innerHTML = "";
-        if (room.phase === "picking") {
-          hintsList.innerHTML = '<li style="color: var(--muted);">Ülke belirlendiğinde ilk ücretsiz ve isimsiz ipucu açılır.</li>';
-          buyHintBtn.disabled = true;
-        } else {
+          hintsTitle.textContent = "İpuçları (1. Ortak · Ek İpuçları Sana Özel)";
+          hintsList.innerHTML = "";
           const clues = getSanitizedClues(room.targetGeoName, room.targetTrName);
-          const visibleCount = Math.min(clues.length, 1 + extraCount);
-          for (let i = 0; i < visibleCount; i++) {
+          const firstLi = document.createElement("li");
+          firstLi.textContent = clues[0] + " (Ortak · Ücretsiz)";
+          hintsList.appendChild(firstLi);
+
+          for (let i = 1; i <= myHints && i < clues.length; i++) {
             const li = document.createElement("li");
-            li.textContent = clues[i] + (i === 0 ? " (Ücretsiz)" : " (-10p)");
+            li.textContent = clues[i] + " (Sana Özel · -10p)";
             hintsList.appendChild(li);
           }
+
           buyHintBtn.disabled = !(
             room.phase === "guessing" &&
-            iAmGuesser &&
-            visibleCount < clues.length &&
+            !myG &&
+            myHints < maxExtra &&
+            (1 + myHints) < clues.length &&
             potentialPts > 10
           );
+
+          if (room.phase === "revealed") {
+            roundResultBox.classList.remove("hidden");
+            if (myG) {
+              const exact = myG.geoName === room.targetGeoName;
+              roundResultBox.textContent =
+                (exact ? "Tam İsabet! " : "Tahminin: " + myG.trName + " (~" + myG.distKm + " km) — ") +
+                "+" + myG.earnedPts + " puan kazandın.";
+            } else {
+              roundResultBox.textContent = "Hedef: " + room.targetTrName + " — Bu tur tahmin girmedin.";
+            }
+          } else {
+            roundResultBox.classList.add("hidden");
+          }
+        } else {
+          const guesser = getGuesser();
+          const picker = getPicker();
+          roleEl.textContent = "Tahmin: " + (guesser ? guesser.name : "-") +
+            (isSoloMode() ? "" : (" · Seçen: " + (picker ? picker.name : "-")));
+
+          const iAmPicker = Boolean(!isSoloMode() && picker && picker.id === localUi.myId);
+          const iAmGuesser = Boolean(guesser && guesser.id === localUi.myId);
+
+          if ((iAmPicker && room.targetTrName) || room.phase === "revealed") {
+            secretBanner.classList.remove("hidden");
+            secretBanner.textContent =
+              room.phase === "revealed"
+                ? ("Hedef: " + room.targetTrName + " | Tahmin: " + room.guessTrName)
+                : ("Gizli Hedefin: " + room.targetTrName + " (Yalnızca sen görüyorsun)");
+          } else {
+            secretBanner.classList.add("hidden");
+          }
+
+          if (room.phase === "picking" && iAmPicker) {
+            interactiveInputPanel.classList.remove("hidden");
+            countryInputLabel.textContent = "Gizli Hedef Ülkeyi Seç (Haritaya Dokun veya Yaz)";
+            confirmSelectionBtn.textContent = "Gizli Hedef Olarak Seç";
+            confirmSelectionBtn.disabled = !localUi.selectedGeoName;
+          } else if (room.phase === "guessing" && iAmGuesser) {
+            interactiveInputPanel.classList.remove("hidden");
+            countryInputLabel.textContent = "Tahmin Ettiğin Ülkeyi Seç (Haritaya Dokun veya Yaz)";
+            confirmSelectionBtn.textContent = "Tahmini Gönder";
+            confirmSelectionBtn.disabled = !localUi.selectedGeoName;
+          } else {
+            interactiveInputPanel.classList.add("hidden");
+          }
+
+          hintsTitle.textContent = "Ülkeye Özel İpuçları";
+          hintsList.innerHTML = "";
+          if (room.phase === "picking") {
+            hintsList.innerHTML = '<li style="color: var(--muted);">Ülke seçildiğinde tarih, sokak lezzeti veya deniz/balık kültürüne dair ilk ücretsiz ipucu açılır.</li>';
+            buyHintBtn.disabled = true;
+          } else {
+            const clues = getSanitizedClues(room.targetGeoName, room.targetTrName);
+            const visibleCount = Math.min(clues.length, 1 + myHints);
+            for (let i = 0; i < visibleCount; i++) {
+              const li = document.createElement("li");
+              li.textContent = clues[i] + (i === 0 ? " (Ücretsiz)" : " (-10p)");
+              hintsList.appendChild(li);
+            }
+            buyHintBtn.disabled = !(
+              room.phase === "guessing" &&
+              iAmGuesser &&
+              myHints < maxExtra &&
+              visibleCount < clues.length &&
+              potentialPts > 10
+            );
+          }
+
+          if (room.phase === "revealed") {
+            roundResultBox.classList.remove("hidden");
+            const exact = room.guessGeoName === room.targetGeoName;
+            roundResultBox.textContent =
+              (exact ? "Tam İsabet! " : "Mesafe: ~" + room.lastDistanceKm + " km (" + (room.lastDirection || "") + ") — ") +
+              (guesser ? guesser.name : "Oyuncu") + " +" + room.lastEarnedPts + " puan kazandı.";
+          } else {
+            roundResultBox.classList.add("hidden");
+          }
         }
 
         liveScoresList.innerHTML = "";
         room.players.forEach(function (p) {
-          const st = Number(p.streak) || 0;
           const li = document.createElement("li");
           li.className = "player-item";
+          let statusTag = "";
+          if (isFfa && room.phase === "guessing") {
+            const hasG = Boolean(room.playerGuesses && room.playerGuesses[p.id]);
+            statusTag = hasG
+              ? ' <span class="pill pill-done">Tahmin Verdi</span>'
+              : ' <span class="pill pill-wait">Bekleniyor</span>';
+          }
           li.innerHTML =
-            "<span>" + p.name + (p.id === localUi.myId ? " (Sen)" : "") +
-            (st > 1 ? ' <span class="pill pill-streak">' + st + " Seri</span>" : "") +
-            "</span>" +
+            "<span>" + p.name + (p.id === localUi.myId ? " (Sen)" : "") + statusTag + "</span>" +
             "<span>" + (Number(p.score) || 0) + " Puan</span>";
           liveScoresList.appendChild(li);
         });
 
         refreshMapStyles();
+        scheduleAutoAdvanceIfHost();
       }
 
       function renderEnd() {
+        clearAutoAdvanceTimer();
         showScreen(endScreen);
         statusBadge.textContent = "Bitti";
         const ordered = room.players.slice().sort(function (a, b) {
@@ -1424,7 +1726,7 @@
 
       function attachRoom(code) {
         disconnectRoom();
-        roomRef = db.ref("dunya_tahmin_v6/" + code);
+        roomRef = db.ref("dunya_tahmin_v7/" + code);
 
         roomRef.on("value", function (snap) {
           const data = snap.val();
@@ -1443,6 +1745,8 @@
             code: code,
             hostId: data.hostId || "",
             status: data.status || "lobby",
+            gameMode: data.gameMode || "turn_pick",
+            difficulty: data.difficulty || "normal",
             players: Array.isArray(data.players) ? data.players : [],
             roundsPerPlayer: Number(data.roundsPerPlayer) || 2,
             totalTurns: Number(data.totalTurns) || 2,
@@ -1452,8 +1756,11 @@
             phase: data.phase || "picking",
             targetGeoName: data.targetGeoName || "",
             targetTrName: data.targetTrName || "",
+            targetContinent: data.targetContinent || "",
             targetLatLng: data.targetLatLng || null,
             extraHintsCount: Number(data.extraHintsCount) || 0,
+            playerExtraHints: data.playerExtraHints || {},
+            playerGuesses: data.playerGuesses || {},
             guessGeoName: data.guessGeoName || "",
             guessTrName: data.guessTrName || "",
             guessLatLng: data.guessLatLng || null,
@@ -1481,7 +1788,7 @@
 
       const prevSess = loadSession();
       if (prevSess && prevSess.code && prevSess.playerId) {
-        db.ref("dunya_tahmin_v6/" + prevSess.code).get().then(function (snap) {
+        db.ref("dunya_tahmin_v7/" + prevSess.code).get().then(function (snap) {
           const val = snap.val();
           if (val && Array.isArray(val.players) && val.players.some(function (p) { return p.id === prevSess.playerId; })) {
             localUi.myId = prevSess.playerId;
@@ -1500,11 +1807,13 @@
         localUi.myId = myId;
         saveSession(code, myId);
 
-        db.ref("dunya_tahmin_v6/" + code).set({
+        db.ref("dunya_tahmin_v7/" + code).set({
           code: code,
           hostId: myId,
           status: "lobby",
-          players: [{ id: myId, name: name, isBot: false, score: 0, streak: 0 }],
+          gameMode: "turn_pick",
+          difficulty: "normal",
+          players: [{ id: myId, name: name, isBot: false, score: 0 }],
           roundsPerPlayer: 2,
           totalTurns: 2,
           turnNumber: 1,
@@ -1513,8 +1822,11 @@
           phase: "picking",
           targetGeoName: "",
           targetTrName: "",
+          targetContinent: "",
           targetLatLng: null,
           extraHintsCount: 0,
+          playerExtraHints: {},
+          playerGuesses: {},
           guessGeoName: "",
           guessTrName: "",
           guessLatLng: null,
@@ -1530,7 +1842,7 @@
         if (!name) { alert("Lütfen oyuncu adını yaz."); usernameInput.focus(); return; }
         if (code.length < 4) { alert("Lütfen 4 haneli davet kodunu gir."); roomCodeInput.focus(); return; }
 
-        const targetRef = db.ref("dunya_tahmin_v6/" + code);
+        const targetRef = db.ref("dunya_tahmin_v7/" + code);
         targetRef.get().then(function (snap) {
           const existing = snap.val();
           if (!existing) { alert("Bu davet koduyla açık oda bulunamadı."); return; }
@@ -1539,7 +1851,8 @@
           saveSession(code, myId);
 
           const players = Array.isArray(existing.players) ? existing.players.slice() : [];
-          players.push({ id: myId, name: name, isBot: false, score: 0, streak: 0 });
+          const startScore = existing.gameMode === "free_for_all" ? 100 : 0;
+          players.push({ id: myId, name: name, isBot: false, score: startScore });
           targetRef.update({ players: players }).then(function () { attachRoom(code); });
         });
       });
@@ -1548,9 +1861,20 @@
         if (!isHost()) return;
         const botCnt = room.players.filter(function (p) { return p.isBot; }).length;
         const botName = BOT_NAMES[botCnt] || ("Bot " + (botCnt + 1));
+        const startScore = room.gameMode === "free_for_all" ? 100 : 0;
         pushUpdate({
-          players: room.players.concat([{ id: "bot_" + Date.now() + "_" + botCnt, name: botName, isBot: true, score: 0, streak: 0 }])
+          players: room.players.concat([{ id: "bot_" + Date.now() + "_" + botCnt, name: botName, isBot: true, score: startScore }])
         });
+      });
+
+      gameModeSelect.addEventListener("change", function () {
+        if (!isHost()) return;
+        pushUpdate({ gameMode: gameModeSelect.value });
+      });
+
+      difficultySelect.addEventListener("change", function () {
+        if (!isHost()) return;
+        pushUpdate({ difficulty: difficultySelect.value });
       });
 
       roundsPerPlayerSelect.addEventListener("change", function () {
@@ -1560,35 +1884,106 @@
 
       startGameBtn.addEventListener("click", function () {
         if (!isHost() || room.players.length < 1) return;
+        const isFfa = room.gameMode === "free_for_all";
+        const initialScore = isFfa ? 100 : 0;
         const resetPlayers = room.players.map(function (p) {
-          return Object.assign({}, p, { score: 0, streak: 0 });
+          return Object.assign({}, p, { score: initialScore });
         });
         const totalTurns = resetPlayers.length * (Number(room.roundsPerPlayer) || 2);
-        const nextPicker = resetPlayers.length > 1 ? 1 : 0;
+        const nextPicker = (!isFfa && resetPlayers.length > 1) ? 1 : 0;
 
-        pushUpdate({
-          status: "playing",
-          players: resetPlayers,
-          totalTurns: totalTurns,
-          turnNumber: 1,
-          guesserIndex: 0,
-          pickerIndex: nextPicker,
-          phase: "picking",
-          targetGeoName: "",
-          targetTrName: "",
-          targetLatLng: null,
-          extraHintsCount: 0,
-          guessGeoName: "",
-          guessTrName: "",
-          guessLatLng: null,
-          lastDistanceKm: null,
-          lastDirection: "",
-          lastEarnedPts: 0
-        });
+        if (isFfa) {
+          const picked = pickRandomGeoCountry();
+          pushUpdate({
+            status: "playing",
+            players: resetPlayers,
+            totalTurns: totalTurns,
+            turnNumber: 1,
+            guesserIndex: 0,
+            pickerIndex: 0,
+            phase: "guessing",
+            targetGeoName: picked.geoName,
+            targetTrName: picked.trName,
+            targetContinent: picked.continent,
+            targetLatLng: picked.latLng,
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {},
+            guessGeoName: "",
+            guessTrName: "",
+            guessLatLng: null,
+            lastDistanceKm: null,
+            lastDirection: "",
+            lastEarnedPts: 0
+          });
+        } else {
+          pushUpdate({
+            status: "playing",
+            players: resetPlayers,
+            totalTurns: totalTurns,
+            turnNumber: 1,
+            guesserIndex: 0,
+            pickerIndex: nextPicker,
+            phase: "picking",
+            targetGeoName: "",
+            targetTrName: "",
+            targetContinent: "",
+            targetLatLng: null,
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {},
+            guessGeoName: "",
+            guessTrName: "",
+            guessLatLng: null,
+            lastDistanceKm: null,
+            lastDirection: "",
+            lastEarnedPts: 0
+          });
+        }
       });
 
       confirmSelectionBtn.addEventListener("click", function () {
         if (!localUi.selectedGeoName) return;
+
+        if (room.gameMode === "free_for_all") {
+          if (room.phase !== "guessing") return;
+          const currentGuesses = Object.assign({}, room.playerGuesses || {});
+          if (currentGuesses[localUi.myId]) return;
+
+          const dist = haversineKm(room.targetLatLng, localUi.selectedLatLng);
+          const myHints = getMyExtraHintsCount();
+          const earned = computePoints(room.targetGeoName, localUi.selectedGeoName, room.targetLatLng, localUi.selectedLatLng, myHints);
+
+          currentGuesses[localUi.myId] = {
+            geoName: localUi.selectedGeoName,
+            trName: localUi.selectedTrName,
+            latLng: localUi.selectedLatLng,
+            distKm: dist,
+            earnedPts: earned
+          };
+
+          const nextPlayers = room.players.map(function (p) {
+            if (p.id !== localUi.myId) return p;
+            return Object.assign({}, p, { score: (Number(p.score) || 0) + earned });
+          });
+
+          const allGuessed = nextPlayers.every(function (p) { return Boolean(currentGuesses[p.id]); });
+
+          localUi.selectedGeoName = "";
+          localUi.selectedTrName = "";
+          localUi.selectedLatLng = null;
+          countryTypeInput.value = "";
+          suggestionsBox.innerHTML = "";
+          selectedCountryTag.textContent = "Tahmin gönderildi";
+
+          pushUpdate({
+            playerGuesses: currentGuesses,
+            players: nextPlayers,
+            phase: allGuessed ? "revealed" : "guessing"
+          });
+          return;
+        }
+
         const guesser = getGuesser();
         const picker = getPicker();
 
@@ -1596,14 +1991,16 @@
           pushUpdate({
             targetGeoName: localUi.selectedGeoName,
             targetTrName: localUi.selectedTrName,
+            targetContinent: inferContinent(localUi.selectedLatLng, localUi.selectedGeoName),
             targetLatLng: localUi.selectedLatLng,
             phase: "guessing",
-            extraHintsCount: 0
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {}
           });
         } else if (room.phase === "guessing" && guesser && guesser.id === localUi.myId) {
           const dist = haversineKm(room.targetLatLng, localUi.selectedLatLng);
           const dir = getDirectionArrow(localUi.selectedLatLng, room.targetLatLng);
-          const isExactOrClose = localUi.selectedGeoName === room.targetGeoName || dist <= 600;
           const earned = computePoints(
             room.targetGeoName,
             localUi.selectedGeoName,
@@ -1614,11 +2011,7 @@
 
           const nextPlayers = room.players.map(function (p) {
             if (p.id !== guesser.id) return p;
-            const nextStreak = isExactOrClose ? ((Number(p.streak) || 0) + 1) : 0;
-            return Object.assign({}, p, {
-              score: (Number(p.score) || 0) + earned,
-              streak: nextStreak
-            });
+            return Object.assign({}, p, { score: (Number(p.score) || 0) + earned });
           });
 
           pushUpdate({
@@ -1635,42 +2028,40 @@
       });
 
       buyHintBtn.addEventListener("click", function () {
-        const guesser = getGuesser();
-        if (!guesser || guesser.id !== localUi.myId || room.phase !== "guessing") return;
-        pushUpdate({ extraHintsCount: (Number(room.extraHintsCount) || 0) + 1 });
-      });
+        if (room.phase !== "guessing") return;
 
-      nextTurnBtn.addEventListener("click", function () {
-        if (!isHost() || room.phase !== "revealed") return;
-        if (room.turnNumber >= room.totalTurns) {
-          pushUpdate({ status: "ended" });
+        if (room.gameMode === "free_for_all") {
+          const myG = room.playerGuesses && room.playerGuesses[localUi.myId];
+          if (myG) return;
+          const nextHints = getMyExtraHintsCount() + 1;
+          if (nextHints > getMaxExtraHints()) return;
+
+          const nextMap = Object.assign({}, room.playerExtraHints || {});
+          nextMap[localUi.myId] = nextHints;
+
+          const nextPlayers = room.players.map(function (p) {
+            if (p.id !== localUi.myId) return p;
+            return Object.assign({}, p, { score: (Number(p.score) || 0) - 10 });
+          });
+
+          pushUpdate({
+            playerExtraHints: nextMap,
+            players: nextPlayers
+          });
           return;
         }
-        const nextTurn = room.turnNumber + 1;
-        const nextGuesserIdx = (room.guesserIndex + 1) % room.players.length;
-        const nextPickerIdx = room.players.length > 1 ? ((nextGuesserIdx + 1) % room.players.length) : 0;
 
-        pushUpdate({
-          turnNumber: nextTurn,
-          guesserIndex: nextGuesserIdx,
-          pickerIndex: nextPickerIdx,
-          phase: "picking",
-          targetGeoName: "",
-          targetTrName: "",
-          targetLatLng: null,
-          extraHintsCount: 0,
-          guessGeoName: "",
-          guessTrName: "",
-          guessLatLng: null,
-          lastDistanceKm: null,
-          lastDirection: "",
-          lastEarnedPts: 0
-        });
+        const guesser = getGuesser();
+        if (!guesser || guesser.id !== localUi.myId) return;
+        const nextHints = (Number(room.extraHintsCount) || 0) + 1;
+        if (nextHints > getMaxExtraHints()) return;
+        pushUpdate({ extraHintsCount: nextHints });
       });
 
       backToLobbyBtn.addEventListener("click", function () {
         if (!isHost()) return;
         clearBotTimer();
+        clearAutoAdvanceTimer();
         pushUpdate({ status: "lobby" });
       });
 
