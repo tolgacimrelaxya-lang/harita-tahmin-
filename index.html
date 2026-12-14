@@ -434,6 +434,13 @@
       text-align: center;
     }
 
+    .game-footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
     .msg-line {
       text-align: center;
       font-size: 0.84rem;
@@ -444,7 +451,7 @@
 
     @media (max-width: 720px) {
       .hud-top { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .game-footer-actions { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 520px) {
@@ -557,7 +564,7 @@
 
       <div id="interactive-input-panel" class="guess-input-panel hidden">
         <label id="country-input-label" for="country-type-input">Ülke Adı Yazarak Ara veya Haritaya Tıkla</label>
-        <input id="country-type-input" type="text" placeholder="Örn: Türkiye, İtalya, Japonya, Brezilya, Meksika..." autocomplete="off" />
+        <input id="country-type-input" type="text" placeholder="Örn: Türkiye, İtalya, Japonya, Almanya, Kanada..." autocomplete="off" />
         <div id="suggestions-box" class="suggestions-box"></div>
         <button id="confirm-selection-btn" type="button" class="btn-primary" disabled>Seçimi Onayla</button>
       </div>
@@ -577,6 +584,12 @@
       <div id="round-result-box" class="result-banner hidden"></div>
 
       <ul id="live-scores-list" class="player-list" style="margin-top: 10px;"></ul>
+
+      <div class="game-footer-actions">
+        <button id="return-lobby-game-btn" type="button" class="btn-soft" style="margin-bottom: 0;">Lobiye Dön</button>
+        <button id="leave-game-btn" type="button" class="btn-danger" style="margin-bottom: 0;">Odadan Ayrıl</button>
+      </div>
+
       <p id="game-msg" class="msg-line"></p>
     </section>
 
@@ -611,7 +624,7 @@
       firebase.initializeApp(firebaseConfig);
       const db = firebase.database();
 
-      const SESSION_KEY = "dunya_tahmin_session_v7";
+      const SESSION_KEY = "dunya_tahmin_session_v9";
 
       const CONTINENT_MARKERS = [
         { name: "Kuzey Amerika", lat: 46, lng: -102 },
@@ -637,14 +650,17 @@
         "Australia": "Avustralya",
         "India": "Hindistan",
         "United States of America": "Amerika Birleşik Devletleri",
+        "United States": "Amerika Birleşik Devletleri",
         "United Kingdom": "Birleşik Krallık",
         "Norway": "Norveç",
         "Argentina": "Arjantin",
         "Morocco": "Fas",
         "Mexico": "Meksika",
         "South Korea": "Güney Kore",
+        "Korea, Republic of": "Güney Kore",
         "China": "Çin",
         "Russia": "Rusya",
+        "Russian Federation": "Rusya",
         "Sweden": "İsveç",
         "Portugal": "Portekiz",
         "Netherlands": "Hollanda",
@@ -654,9 +670,11 @@
         "Ukraine": "Ukrayna",
         "Saudi Arabia": "Suudi Arabistan",
         "Iran": "İran",
+        "Iran, Islamic Republic of": "İran",
         "Thailand": "Tayland",
         "Indonesia": "Endonezya",
         "Vietnam": "Vietnam",
+        "Viet Nam": "Vietnam",
         "Chile": "Şili",
         "Peru": "Peru",
         "Colombia": "Kolombiya",
@@ -675,110 +693,388 @@
         "Croatia": "Hırvatistan",
         "Serbia": "Sırbistan",
         "Hungary": "Macaristan",
-        "Czechia": "Çekya"
+        "Czechia": "Çekya",
+        "Czech Republic": "Çekya",
+        "Cuba": "Küba",
+        "Ethiopia": "Etiyopya",
+        "Philippines": "Filipinler",
+        "Malaysia": "Malezya",
+        "Kazakhstan": "Kazakistan",
+        "Uzbekistan": "Özbekistan",
+        "Iceland": "İzlanda",
+        "Nepal": "Nepal",
+        "Mongolia": "Moğolistan",
+        "Madagascar": "Madagaskar",
+        "Bolivia": "Bolivya",
+        "Venezuela": "Venezuela",
+        "Pakistan": "Pakistan",
+        "Iraq": "Irak",
+        "Syria": "Suriye",
+        "Jordan": "Ürdün",
+        "Israel": "İsrail",
+        "United Arab Emirates": "Birleşik Arap Emirlikleri",
+        "Azerbaijan": "Azerbaycan",
+        "Georgia": "Gürcistan"
       };
 
-      // Araştırma tabanlı, her ülkeye özgü ipuçları (Tarih, Sokak Lezzeti, Deniz/Balık Kültürü)
+      // 50+ ülke için özenle yazılmış 5'er özgün ipucu
       const CLUE_BANK_BY_KEY = {
         "Turkey": [
-          "Sokaklarda limon sıkılarak sunulan baharatlı pirinçli midye ve kıyı sofralarının hamsi geleneğiyle tanınan, iki kıtayı boğazlarla bağlayan ülke.",
-          "Deniz & Balık: Karadeniz, Ege ve Akdeniz kıyılarında hamsi tava, buğulama ve günlük taze balık kültürü öne çıkar.",
-          "Tarih & Coğrafya: Hitit, Bizans ve Osmanlı uygarlıklarının izlerini taşıyan Anadolu ve Trakya coğrafyasıdır."
+          "Sokak tezgahlarında limon sıkılan baharatlı midye dolması ve kıyı sofralarının hamsi geleneğiyle tanınan, iki kıtayı boğazlarla bağlayan ülke.",
+          "Deniz & Balık: Karadeniz hamsisi, Ege kalamarı ve Boğaz'da taze balık-ekmek geleneği öne çıkar.",
+          "Tarih & Coğrafya: Hitit, Bizans ve Osmanlı uygarlıklarının izlerini taşıyan Anadolu ve Trakya coğrafyasıdır.",
+          "Sokak Lezzeti: Simit, kokoreç, tantuni ve kıyı kentlerinde midye tava yaygın sokak tatlarıdır.",
+          "Kültür & Simge: Çay kültürü, ebru sanatı ve iki yakayı birleştiren tarihi boğaz geçitleriyle bilinir."
         ],
         "Italy": [
-          "Venedik'te tuzlu morina balığının (baccalà) krema kıvamına getirilip servis edildiği, pizza ve makarnanın memleketi çizme biçimli ülke.",
-          "Deniz & Balık: Adriyatik ve Tiren sularında sardalya, hamsi, kalamar ve vongole makarnasıyla bilinir.",
-          "Tarih & Coğrafya: Antik Roma mirasına sahip; kuzeyde Alpler ve güneyde Akdeniz ile çevrili yarımadadır."
+          "Venedik'te krema kıvamına getirilen tuzlu morina (baccalà) ile Napoli'den dünyaya yayılan ince hamurlu lezzetlerin memleketi çizme biçimli ülke.",
+          "Deniz & Balık: Vongole makarnası, kızarmış kıyı balıkları ve sardalya mutfağın temelidir.",
+          "Tarih & Coğrafya: Antik Roma mirasına sahip; kuzeyde Alpler ve güneyde Akdeniz ile çevrili yarımadadır.",
+          "Sokak Lezzeti: Dilim pizza, arancini ve espresso eşliğinde tatlılar sokaklarda çok yaygındır.",
+          "Kültür & Simge: Rönesans sanatı, opera ve antik amfitiyatro/kule yapılarıyla tanınır."
         ],
         "Japan": [
-          "Edo döneminde şehir yaşamının hızlı sokak yemeği olarak doğan el yapımı nigiri ve fermente balık geleneğinin (narezushi) ülkesi.",
-          "Deniz & Balık: Mevsimsel deniz ürünleri ('shun'), suşi, ramen ve titiz balık kesim ustalıklarıyla ünlüdür.",
-          "Tarih & Coğrafya: Büyük Okyanus'un batısında dört ana ada üzerinde yer alır; karlı volkan zirvesiyle tanınır."
+          "Edo döneminde hızla tüketilen sokak atıştırması olarak doğan nigiri geleneği ve fermente balık mirasıyla bilinen ada ülkesi.",
+          "Deniz & Balık: Mevsimsel deniz ürünleri, suşi, ton balığı/somon kesimleri ve deniz yosunu çorbaları öne çıkar.",
+          "Tarih & Coğrafya: Büyük Okyanus'un batısında dört ana ada üzerinde yer alır; karlı volkan zirvesiyle bilinir.",
+          "Sokak Lezzeti: Takoyaki (ahtapotlu toplar), taiyaki ve gece pazarlarındaki ramen tezgahları ünlüdür.",
+          "Kültür & Simge: Hızlı tren hatları, bahar kiraz çiçekleri ve geleneksel ahşap tapınaklarıyla tanınır."
         ],
         "Brazil": [
-          "Sokaklarında peynirli manyok unu atıştırmalıkları (pão de queijo) ve tuzlanmış morina kroketleri sevilen, Amazon'da binlerce balık türüne sahip ülke.",
-          "Deniz & Balık: Amazon tatlı su balıkları ile Atlantik kıyısındaki deniz mahsulü/morina lezzetleri bir arada görülür.",
-          "Tarih & Coğrafya: Güney Amerika'nın en geniş ülkesi; Atlas Okyanusu kıyısında tropikal iklime sahiptir."
+          "Sokaklarda peynirli manyok ekmeği (pão de queijo) ve tuzlanmış morina kroketleri sevilen, Amazon'da dev tatlı su balıklarına sahip ülke.",
+          "Deniz & Balık: Amazon yayın/pirarucu balıkları ile Atlantik kıyısındaki deniz mahsulü lezzetleri bir arada görülür.",
+          "Tarih & Coğrafya: Güney Amerika'nın en geniş ülkesi; Atlas Okyanusu kıyısında tropikal iklime sahiptir.",
+          "Sokak Lezzeti: Coxinha, pastel ve taze tropikal meyve suları sokak tezgahlarının gözdesidir.",
+          "Kültür & Simge: Samba ritimleri, karnaval geçitleri ve geniş yağmur ormanı havzasıyla bilinir."
         ],
         "Spain": [
-          "Endülüs'te şarap bardaklarının üzerini kapatma geleneğinden doğan tapas/pintxos ve kızarmış kıyı balıklarıyla bilinen ülke.",
-          "Deniz & Balık: Paella, salamura sardalya/hamsi ve taze Akdeniz-Atlas deniz ürünleriyle tanınır.",
-          "Tarih & Coğrafya: İber Yarımadası'nda yer alır; hem Atlas Okyanusu hem Akdeniz kıyısı bulunur."
+          "Endülüs'te şarap bardaklarının üzerini kapatma geleneğinden doğan tapas/pintxos ve çıtır kalamar sandviçleriyle ünlü ülke.",
+          "Deniz & Balık: Deniz mahsullü paella, Galiçya usulü ahtapot ve salamura hamsi/sardalya öne çıkar.",
+          "Tarih & Coğrafya: İber Yarımadası'nda yer alır; hem Atlas Okyanusu hem Akdeniz kıyısı bulunur.",
+          "Sokak Lezzeti: Bocadillo de calamares, patatas bravas ve sıcak çikolataya batırılan churros sevilen tatlardır.",
+          "Kültür & Simge: Flamenko müziği, akşamüstü siesta kültürü ve güneşli meydanlarıyla tanınır."
         ],
         "France": [
-          "Marsilya balıkçılarının satılmayan kayalık deniz ürünlerinden yaptığı safranlı balık yahnisi (bouillabaisse) ile kruvasan ve peynir kültürünün ülkesi.",
-          "Deniz & Balık: Atlantik ve Akdeniz kıyılarında istiridye, midye, kalkan ve deniz mahsulü çorbalarıyla öne çıkar.",
-          "Tarih & Coğrafya: Batı Avrupa'da yer alır; tarihi liman kentleri, nehir vadileri ve geniş tarım ovalarına sahiptir."
+          "Marsilya balıkçılarının satılmayan kayalık deniz ürünlerinden yaptığı safranlı balık yahnisi (bouillabaisse) ile unlu mamullerin ülkesi.",
+          "Deniz & Balık: Atlantik ve Akdeniz kıyılarında istiridye, midye, kalkan balığı ve deniz mahsulü çorbaları tüketilir.",
+          "Tarih & Coğrafya: Batı Avrupa'da yer alır; tarihi liman kentleri, nehir vadileri ve geniş tarım ovalarına sahiptir.",
+          "Sokak Lezzeti: Taze baget sandviçler, krep/galette ve tereyağlı hamur işleri öne çıkar.",
+          "Kültür & Simge: Yüksek moda, bağcılık bölgeleri ve anıtsal demir/taş yapılarıyla bilinir."
         ],
         "Greece": [
           "Antik çağdan beri meze sofralarında ızgara ahtapot, kalamar tava ve fava ile tanınan ada ve yarımada ülkesi.",
-          "Deniz & Balık: Ege ve İyon denizlerinden çıkan taze balıklar, zeytinyağlılar ve tarama/cacık eşlikçileriyle bilinir.",
-          "Tarih & Coğrafya: Antik Yunan ve Bizans mirası taşıyan, çok sayıda adaya sahip güneydoğu Avrupa ülkesi."
+          "Deniz & Balık: Ege ve İyon denizlerinden çıkan taze çupra/levrek, ahtapot ve zeytinyağlı deniz mezeleriyle bilinir.",
+          "Tarih & Coğrafya: Antik Yunan ve Bizans mirası taşıyan, çok sayıda adaya sahip güneydoğu Avrupa ülkesi.",
+          "Sokak Lezzeti: Pita içinde et/sebze dürümleri ve susamlı halka ekmekler sokaklarda sık görülür.",
+          "Kültür & Simge: Beyaz-mavi kıyı evleri, antik sütunlu tapınaklar ve Akdeniz limanlarıyla tanınır."
         ],
         "Morocco": [
-          "3.000 km'yi aşan kıyılarıyla sardalya ihracatında öne çıkan; sokaklarında kuskus, tajin ve nane çayı ile tanınan kuzeybatı Afrika ülkesi.",
-          "Deniz & Balık: Kıyılarda sardalya, kılıç balığı, dil balığı ve baharatlı balık yemekleri yaygın tüketilir.",
-          "Tarih & Coğrafya: Atlas Dağları ile Atlas Okyanusu ve Akdeniz kıyıları arasında uzanır."
+          "Uzun kıyı şeridi sayesinde sardalya ihracatında öne çıkan; sokaklarında baharatlı yemekler ve nane çayı ile bilinen kuzeybatı Afrika ülkesi.",
+          "Deniz & Balık: Kıyılarda ızgara sardalya, kılıç balığı, dil balığı ve kimyonlu-limonlu balık yemekleri yaygın tüketilir.",
+          "Tarih & Coğrafya: Atlas Dağları ile Atlas Okyanusu ve Akdeniz kıyıları arasında uzanır.",
+          "Sokak Lezzeti: Baharat aromalı atıştırmalıklar, bademli tatlılar ve taze sıkılmış nar/portakal suları yaygındır.",
+          "Kültür & Simge: Labirent gibi tarihi medinalar, renkli çini işçiliği ve çöl-dağ geçişleriyle bilinir."
         ],
         "Norway": [
           "Taş Devri'nden bu yana balıkçılık ve deniz ticaretiyle şekillenen; kurutulmuş/tuzlanmış morina ve fiyort somonuyla dünyaca tanınan kuzey ülkesi.",
-          "Deniz & Balık: Soğuk ve berrak kuzey sularından gelen somon, morina ve kabuklu deniz ürünleriyle öne çıkar.",
-          "Tarih & Coğrafya: Derin fiyortları, dik kıyıları ve kuzey ışıklarıyla bilinen İskandinav ülkesi."
+          "Deniz & Balık: Soğuk kuzey sularından gelen somon, morina ve kabuklu deniz ürünleriyle öne çıkar.",
+          "Tarih & Coğrafya: Derin fiyortları, dik kıyıları ve kuzey ışıklarıyla bilinen İskandinav ülkesi.",
+          "Sokak Lezzeti: Somonlu/karidesli açık sandviçler, sosisli atıştırmalıklar ve tarçınlı rulolar sevilen lezzetlerdir.",
+          "Kültür & Simge: Viking denizcilik mirası, ahşap kiliseler ve gece yarısı güneşi/kuzey ışıklarıyla tanınır."
         ],
         "Argentina": [
-          "Pampa ovalarının gaucho geleneğinden doğan açık ateş et kültürü (asado) ve Patagonya kıyılarında deniz ürünlü empanadalarıyla bilinen ülke.",
-          "Deniz & Balık: Güney kıyılarında ahtapot/deniz ürünlü börekler, iç kesimlerde ise et ve yerba mate çayı öne çıkar.",
-          "Tarih & Coğrafya: Güney Amerika'nın güneyinde, And Dağları ile Atlas Okyanusu arasında yer alır."
+          "Pampa ovalarının gaucho geleneğinden doğan açık ateş et kültürü (asado) ve kıyı bölgelerinde deniz ürünlü börekleriyle bilinen ülke.",
+          "Deniz & Balık: Güney Atlas kıyılarında kalamar/deniz mahsulü empanadalar ve soğuk su balıkları görülür.",
+          "Tarih & Coğrafya: Güney Amerika'nın güneyinde, And Dağları ile Atlas Okyanusu arasında yer alır.",
+          "Sokak Lezzeti: Empanada, choripán ve termosla taşınan yerba mate çayı günlük yaşamın parçasıdır.",
+          "Kültür & Simge: Tango müziği, geniş bozkırlar ve güneyde buzullu/dağlık uç coğrafyasıyla tanınır."
         ],
         "India": [
-          "Sokak baharatları, köri çeşitleri ve kıyı şeridinde hindistan cevizi sütü ile yaprakta buğulanan balıklarıyla tanınan ülke.",
-          "Deniz & Balık: Kerala, Goa ve Bengal kıyılarında baharatlı balık köri yemekleri, karides ve hilsa balığı öne çıkar.",
-          "Tarih & Coğrafya: Güney Asya'da yer alır; kuzeyde yüksek dağ silsilesi ve güneyde Hint Okyanusu ile çevrilidir."
+          "Sokak baharatları, köri çeşitleri ve kıyı şeridinde hindistan cevizi sütü ile hazırlanan balıklarıyla tanınan ülke.",
+          "Deniz & Balık: Güney ve batı kıyılarında baharatlı balık köri yemekleri, karides ve kıyı balıkları öne çıkar.",
+          "Tarih & Coğrafya: Güney Asya'da yer alır; kuzeyde yüksek dağ silsilesi ve güneyde Hint Okyanusu ile çevrilidir.",
+          "Sokak Lezzeti: Samosa, masala dosa, chaat çeşitleri ve baharatlı sütlü çay (chai) sokaklarda çok yaygındır.",
+          "Kültür & Simge: Renkli festivaller, klasik danslar ve mermer/taş anıt mimarisiyle bilinir."
         ],
         "Egypt": [
-          "Sokak tezgahlarından yayılan mercimek, pirinç, makarna ve nohutlu kuşari ile Nil kıyısında tatlı su balıkları ve feseekh geleneğinin ülkesi.",
-          "Deniz & Balık: Nil balıkları (tilapia, yayın, levrek) ile Akdeniz/Kızıldeniz kıyılarında deniz ürünleri tüketilir.",
-          "Tarih & Coğrafya: Firavun uygarlığının ve Nil vadisinin kalbinde yer alan kuzeydoğu Afrika ülkesi."
+          "Sokak tezgahlarından yayılan mercimek, pirinç, makarna ve nohutlu kuşari ile Nil kıyısında tatlı su balıkları geleneğinin ülkesi.",
+          "Deniz & Balık: Nil balıkları ile Akdeniz ve Kızıldeniz kıyılarında ızgara/fırın balık ve deniz ürünleri tüketilir.",
+          "Tarih & Coğrafya: Firavun uygarlığının ve Nil vadisinin kalbinde yer alan kuzeydoğu Afrika ülkesi.",
+          "Sokak Lezzeti: Kuşari, bakla/nohut köftesi ve taze pide/ekmek arası sokak lezzetleri yaygındır.",
+          "Kültür & Simge: Antik hiyeroglifler, piramitler ve yaşamı taşıyan büyük nehir vadisiyle tanınır."
         ],
         "Mexico": [
-          "Baja kıyılarında mısır tortillasına sarılan kızarmış/ızgara karidesli takolar ve maden işçilerinin pratik sokak takolarıyla ünlü ülke.",
-          "Deniz & Balık: Pasifik ve Meksika Körfezi kıyılarında karides, ceviche, kurutulmuş karides (camarones secos) ve balık takoları öne çıkar.",
-          "Tarih & Coğrafya: Aztek ve Maya mirası taşıyan; kuzeyde ABD, güneyde Orta Amerika ile komşu Kuzey Amerika ülkesidir."
+          "Kıyı bölgelerinde mısır tortillasına sarılan kızarmış/ızgara karidesli ve balıklı takolarla ünlü Kuzey Amerika ülkesi.",
+          "Deniz & Balık: Pasifik ve Meksika Körfezi kıyılarında karides, ceviche, balık takoları ve kurutulmuş deniz ürünleri öne çıkar.",
+          "Tarih & Coğrafya: Aztek ve Maya mirası taşıyan; kuzeyde geniş komşusu, güneyde Orta Amerika ile uzanır.",
+          "Sokak Lezzeti: Taco, quesadilla, elote (mısır) ve lime/acı soslu atıştırmalıklar sokaklarda her saat bulunur.",
+          "Kültür & Simge: Renkli kağıt süslemeler, antik basamaklı piramitler ve mısır kültürüyle tanınır."
         ],
         "South Korea": [
-          "Joseon saray mutfağından sokak tezgahlarına uzanan pirinç kekli (tteokbokki) ve balık kekli (eomuk) atıştırmalıklarıyla tanınan yarımada ülkesi.",
-          "Deniz & Balık: Deniz yosunu, balık keki, deniz mahsullü güveçler ve taze kıyı balıkları günlük mutfakta önemli yer tutar.",
-          "Tarih & Coğrafya: Doğu Asya'da yarımadanın güneyinde yer alır; Sarı Deniz ve Doğu Denizi ile çevrilidir."
+          "Saray mutfağından sokak tezgahlarına uzanan pirinç kekli (tteokbokki) ve balık kekli (eomuk) atıştırmalıklarıyla tanınan yarımada ülkesi.",
+          "Deniz & Balık: Deniz yosunu, şişte balık keki, deniz mahsullü güveçler ve taze kıyı balıkları mutfakta önemli yer tutar.",
+          "Tarih & Coğrafya: Doğu Asya'da yarımadanın güneyinde yer alır; Sarı Deniz ve Doğu Denizi ile çevrilidir.",
+          "Sokak Lezzeti: Tteokbokki, eomuk şişleri ve kimbap sokak tezgahlarının klasik lezzetleridir.",
+          "Kültür & Simge: Hanbok giysileri, modern şehir ışıkları ve dağlık yarımada doğasıyla bilinir."
         ],
         "Thailand": [
-          "1940'larda sokak tezgahlarında hızlı hazırlanan pirinç eriştesi (pad thai) ve tatlı-ekşi-acı dengesiyle dünyaca bilinen Güneydoğu Asya ülkesi.",
-          "Deniz & Balık: Balık sosu, karides, kalamar ve taze deniz ürünleriyle hazırlanan sokak tabakları çok yaygındır.",
-          "Tarih & Coğrafya: Çao Praya havzası ve Andaman/Siam kıyıları arasında uzanan tropikal iklime sahip ülkedir."
+          "Sokak tezgahlarında hızlı hazırlanan pirinç eriştesi (pad thai) ve tatlı-ekşi-acı dengesiyle dünyaca bilinen Güneydoğu Asya ülkesi.",
+          "Deniz & Balık: Balık sosu, karides, kalamar ve taze deniz ürünleriyle hazırlanan sokak yemekleri çok yaygındır.",
+          "Tarih & Coğrafya: Çao Praya havzası ve Andaman/Siam kıyıları arasında uzanan tropikal iklime sahip ülkedir.",
+          "Sokak Lezzeti: Pad thai, mango yapışkan pirinci ve şişte ızgara lezzetler sokaklarda çok popülerdir.",
+          "Kültür & Simge: Altın çatılı tapınaklar, yüzen pazarlar ve güler yüzlü misafirperverliğiyle tanınır."
         ],
         "Switzerland": [
-          "Yüksek dağ meralarında yaz sütünü kışa saklamak için kazanlarda yapılan peynirler (Gruyère, Raclette, Emmentaler) ve çikolatasıyla tanınan ülke.",
-          "Deniz & Balık: Denize kıyısı olmasa da Cenevre, Zürih ve Luzern gibi buzul göllerinden çıkan alabalık ve levrek/perch yemekleri görülür.",
-          "Tarih & Coğrafya: Orta Avrupa'da Alplerin kalbinde yer alır; dört resmi dili ve yüksek dağ geçitleriyle bilinir."
+          "Yüksek dağ meralarında yaz sütünü kışa saklamak için kazanlarda yapılan peynirler ve çikolatasıyla tanınan Orta Avrupa ülkesi.",
+          "Deniz & Balık: Denize kıyısı olmasa da buzul göllerinden çıkan alabalık ve göl balığı yemekleri görülür.",
+          "Tarih & Coğrafya: Orta Avrupa'da Alplerin kalbinde yer alır; dört resmi dili ve yüksek dağ geçitleriyle bilinir.",
+          "Sokak Lezzeti: Fırın hamur işleri, sıcak patates/peynir lezzetleri ve el yapımı çikolata atıştırmalıkları sevilir.",
+          "Kültür & Simge: Hassas saatçilik, dağ trenleri ve karlı zirveleriyle tanınır."
         ],
         "Portugal": [
-          "Denizcilik çağından kalma tuzlanmış morina (bacalhau) tarifleri ve sokak fırınlarının kremalı tartlarıyla (pastéis de nata) ünlü ülke.",
-          "Deniz & Balık: Atlantik kıyısında ızgara sardalya, morina kroketi ve yüzlerce farklı morina yemeği kültürüyle tanınır.",
-          "Tarih & Coğrafya: İber Yarımadası'nın batısında, geniş Atlas Okyanusu kıyısına sahip Avrupa ülkesidir."
+          "Denizcilik çağından kalma tuzlanmış morina (bacalhau) tarifleri ve sokak fırınlarının kremalı tartlarıyla ünlü ülke.",
+          "Deniz & Balık: Atlantik kıyısında ızgara sardalya, morina kroketi ve farklı morina yemekleriyle tanınır.",
+          "Tarih & Coğrafya: İber Yarımadası'nın batısında, geniş Atlas Okyanusu kıyısına sahip Avrupa ülkesidir.",
+          "Sokak Lezzeti: Pastéis de nata, bifana sandviç ve ızgara sardalya sokakların sevilen tatlarıdır.",
+          "Kültür & Simge: Fado müziği, azulejo çinileri ve Atlantik kıyısındaki tarihi limanlarıyla bilinir."
         ],
         "Sweden": [
-          "16. yüzyıldan bu yana kuzey kıyılarında fermente edilen ringa balığı (surströmming) ve salamura ringa sofralarıyla bilinen kuzey ülkesi.",
-          "Deniz & Balık: Baltık ve Kuzey Denizi kıyılarında ringa, somon ve karides günlük ve bayram sofralarının temelidir.",
-          "Tarih & Coğrafya: İskandinav Yarımadası'nın doğusunda yer alır; binlerce adası ve sık ormanlarıyla tanınır."
+          "Kuzey kıyılarında fermente edilen ringa balığı ve salamura ringa sofralarıyla bilinen İskandinav ülkesi.",
+          "Deniz & Balık: Baltık ve Kuzey Denizi kıyılarında ringa, somon ve karides günlük sofraların temelidir.",
+          "Tarih & Coğrafya: İskandinav Yarımadası'nın doğusunda yer alır; binlerce adası ve sık ormanlarıyla tanınır.",
+          "Sokak Lezzeti: Karidesli/somonlu ekmekler, sosisli seçenekler ve tarçınlı çörekler (kanelbulle) yaygındır.",
+          "Kültür & Simge: Minimalist tasarım, takımadalar ve kışın kar/buz sporlarıyla tanınır."
         ],
         "Indonesia": [
-          "Cava kökenli kömür ateşinde şiş kebabın (sate) sokaklardan tüm adalara yayıldığı, binlerce adadan oluşan takımada ülkesi.",
-          "Deniz & Balık: Hint ve Pasifik okyanusları arasındaki adalarda karides, süt balığı ve baharatlı deniz ürünleri tüketilir.",
-          "Tarih & Coğrafya: Ekvator kuşağında uzanan, volkanik adaları ve zengin ticaret tarihiyle bilinen Güneydoğu Asya ülkesidir."
+          "Kömür ateşinde şiş kebabın (sate) sokaklardan tüm adalara yayıldığı, binlerce adadan oluşan takımada ülkesi.",
+          "Deniz & Balık: Hint ve Pasifik okyanusları arasındaki adalarda karides, balık ve baharatlı deniz ürünleri tüketilir.",
+          "Tarih & Coğrafya: Ekvator kuşağında uzanan, volkanik adaları ve zengin ticaret tarihiyle bilinen Güneydoğu Asya ülkesidir.",
+          "Sokak Lezzeti: Sate şişleri, nasi goreng ve baharatlı atıştırmalıklar sokaklarda çok yaygındır.",
+          "Kültür & Simge: Gamelan müziği, batik kumaşlar ve tropikal volkanik adalarıyla bilinir."
         ],
         "Peru": [
-          "Narenciye suyu, acı biber, soğan ve kişnişle hazırlanan taze balığın (ceviche) binlerce yıllık kıyı geleneğiyle tanınan Güney Amerika ülkesi.",
-          "Deniz & Balık: Soğuk Humboldt Akıntısı sayesinde çok zengin olan Pasifik sularından gelen taze balıklar ve deniz mahsulleri öne çıkar.",
-          "Tarih & Coğrafya: İnka mirasına sahip; batıda Pasifik kıyısı, iç kesimlerde And Dağları ve Amazon yağmur ormanları bulunur."
+          "Narenciye suyu ve acı biberle hazırlanan taze balığın (ceviche) köklü kıyı geleneğiyle tanınan Güney Amerika ülkesi.",
+          "Deniz & Balık: Soğuk akıntılar sayesinde zengin olan Pasifik sularından gelen taze balıklar ve deniz mahsulleri öne çıkar.",
+          "Tarih & Coğrafya: İnka mirasına sahip; batıda Pasifik kıyısı, iç kesimlerde And Dağları ve Amazon ormanları bulunur.",
+          "Sokak Lezzeti: Ceviche, anticucho şişleri ve patatesli sokak lezzetleri sevilen tatlardır.",
+          "Kültür & Simge: Yüksek dağ antik kentleri, And dokumaları ve zengin mutfak mirasıyla bilinir."
+        ],
+        "Germany": [
+          "Sokak büfelerinde köri soslu sosis (currywurst) ve fırınlarda burgu tuzlu simit (pretzel) kültürüyle bilinen Orta Avrupa ülkesi.",
+          "Deniz & Balık: Kuzey ve Baltık kıyılarında turşulu/soğanlı ekmek arası ringa balığı (Fischbrötchen) çok yaygındır.",
+          "Tarih & Coğrafya: Kara Ormanlar, Ren ve Tuna nehirleri ile sanayi şehirlerine sahip kalabalık Avrupa ülkesidir.",
+          "Sokak Lezzeti: Currywurst, döner kebap büfeleri ve fırın hamur işleri günlük hayatın parçasıdır.",
+          "Kültür & Simge: Klasik müzik bestecileri, ortaçağ kaleleri ve otoban ağıyla tanınır."
+        ],
+        "Russia": [
+          "Dünyanın en geniş yüzölçümüne sahip, on bir saat dilimine yayılan ve çay semaveriyle bilinen Avrasya ülkesi.",
+          "Deniz & Balık: Kuzey ve Uzak Doğu sularından gelen somon, havyar, mersin balığı ve tuzlanmış ringa sofralarda yer alır.",
+          "Tarih & Coğrafya: Avrupa'nın doğusundan Büyük Okyanus'a uzanan tayga ormanları ve tundra düzlüklerini kapsar.",
+          "Sokak Lezzeti: İçi dolgulu börekler (piroşki), ince krepler (blini) ve sıcak çorbalar yaygındır.",
+          "Kültür & Simge: Soğan kubbeli katedraller, bale geleneği ve trans-kıta demiryolu hattıyla tanınır."
+        ],
+        "China": [
+          "Buharda pişirilen mantılar (dim sum/baozi) ve binlerce yıllık çay kültürüyle tanınan dünyanın en kalabalık Doğu Asya ülkelerinden biri.",
+          "Deniz & Balık: Kıyı eyaletlerinde zencefil-taze soğanla buğulanan levrek, karides ve deniz mahsulleri öne çıkar.",
+          "Tarih & Coğrafya: Sarı Irmak ve Yangtze havzalarında doğan; uzun tarihi savunma surlarıyla bilinen coğrafyadır.",
+          "Sokak Lezzeti: Jianbing (krep), erişte kaseleri ve şişte sokak atıştırmalıkları gece pazarlarında çok yaygındır.",
+          "Kültür & Simge: Porselen sanatı, ipek yolu mirası ve dev pandaların anavatanı olmasıyla bilinir."
+        ],
+        "United States of America": [
+          "Elliden fazla eyaleti kapsayan, büyük kanyonları ve eyaletlere göre değişen sokak yemekleriyle bilinen Kuzey Amerika ülkesi.",
+          "Deniz & Balık: Kuzeydoğu kıyılarında ıstakoz sandviçi ve istiridye çorbası (clam chowder), güneyde karidesli lezzetler öne çıkar.",
+          "Tarih & Coğrafya: Atlas Okyanusu ile Büyük Okyanus arasında uzanır; Büyük Göller ve Mississippi havzasını barındırır.",
+          "Sokak Lezzeti: Hot dog arabaları, hamburger, barbekü ve food truck kültürü çok yaygındır.",
+          "Kültür & Simge: Caz ve rock müziği, sinema endüstrisi ve ulusal parklarıyla tanınır."
+        ],
+        "Canada": [
+          "Akçaağaç şurubu, buz hokeyi tutkusu ve binlerce buzul gölüyle tanınan geniş Kuzey Amerika ülkesi.",
+          "Deniz & Balık: Atlantik kıyılarında ıstakoz ve morina, Pasifik kıyılarında yabani somon mutfağın temelidir.",
+          "Tarih & Coğrafya: Dünyanın en uzun kıyı şeridine sahip olup kuzeyde Arktik adalarına kadar uzanır.",
+          "Sokak Lezzeti: Üzeri peynir lorlu ve et soslu patates kızartması (poutine) en ünlü sokak lezzetidir.",
+          "Kültür & Simge: Kızıl-beyaz yaprak simgesi, iki resmi dili ve geniş çam ormanlarıyla bilinir."
+        ],
+        "United Kingdom": [
+          "Gazete kağıdında servis edilen kızarmış balık ve patates (fish and chips) ile beş çayı geleneğinin ada ülkesi.",
+          "Deniz & Balık: Kuzey Denizi ve Atlantik kıyılarından çıkan morina, mezgit ve füme ringa sofralarda yaygındır.",
+          "Tarih & Coğrafya: Büyük Britanya adası ve Kuzey İrlanda'dan oluşan, denizcilik tarihiyle bilinen ada devletidir.",
+          "Sokak Lezzeti: Fish and chips, etli turtalar (pie) ve sokak pazarlarındaki sandviçler çok popülerdir.",
+          "Kültür & Simge: Kırmızı çift katlı otobüsler, saat kuleleri ve taş üniversite binalarıyla tanınır."
+        ],
+        "Australia": [
+          "Hem bir ülke hem de bir kıta olan, keseli hayvanları ve geniş mercan resifleriyle tanınan güney yarımküre ülkesi.",
+          "Deniz & Balık: Kıyı şehirlerinde barramundi balığı, karides ızgara ve deniz mahsullü tabaklar çok sevilir.",
+          "Tarih & Coğrafya: Hint ve Büyük Okyanus arasında yer alır; iç kesimlerinde kızıl çöl (Outback) bulunur.",
+          "Sokak Lezzeti: Elde tutulan etli turta (meat pie) ve sosisli ekmek (sausage sizzle) yaygın sokak tatlarıdır.",
+          "Kültür & Simge: Yelken biçimli opera binası, sörf plajları ve Aborjin kaya sanatıyla bilinir."
+        ],
+        "Iran": [
+          "Safranlı pilavları, nar ekşili güveçleri ve tarihi çarşılarıyla bilinen köklü Orta Doğu/Batı Asya ülkesi.",
+          "Deniz & Balık: Kuzeyde Hazar Denizi'nin mersin balığı/havyarı, güneyde Basra Körfezi'nin baharatlı balıkları tüketilir.",
+          "Tarih & Coğrafya: Antik Pers imparatorluklarının merkezi; yüksek platolar ve iki büyük tuz çölü barındırır.",
+          "Sokak Lezzeti: Kömürde kebap şişleri, sıcak lavaş ve baharatlı baklagil kaseleri (aş) sokaklarda sık görülür.",
+          "Kültür & Simge: Turkuaz kubbeli camiler, el dokuması halılar ve klasik şiir geleneğiyle tanınır."
+        ],
+        "Saudi Arabia": [
+          "Arap Yarımadası'nın büyük bölümünü kaplayan, hurma bahçeleri ve Kızıldeniz kıyılarıyla tanınan ülke.",
+          "Deniz & Balık: Kızıldeniz ve Basra Körfezi kıyılarında baharatlı ızgara balık (sayadiyah) önemli bir kıyı yemeğidir.",
+          "Tarih & Coğrafya: Rubülhali çölünü barındıran, iki kutsal şehre ev sahipliği yapan geniş yarımada ülkesidir.",
+          "Sokak Lezzeti: Baharatlı tavuk-pirinç (kabsa), şavarma ve kakuleli Arap kahvesi ile hurma ikramı yaygındır.",
+          "Kültür & Simge: Çöl vahaları, geleneksel misafirperverlik ve Arap hat sanatıyla bilinir."
+        ],
+        "Ukraine": [
+          "Kara topraklarıyla Avrupa'nın tahıl ambarı sayılan, pancarlı borş çorbası ve mantısıyla bilinen Doğu Avrupa ülkesi.",
+          "Deniz & Balık: Karadeniz kıyılarında hamsi/çaça balığı ve Dinyeper nehrinde tatlı su balıkları tüketilir.",
+          "Tarih & Coğrafya: Geniş bozkır ovaları ve Karpat Dağları'na uzanan doğu sınırlarıyla tanınır.",
+          "Sokak Lezzeti: Varenyky (hamur mantısı), sarımsaklı çörek (pampuşka) ve kvas içeceği sokaklarda yaygındır.",
+          "Kültür & Simge: Ayçiçeği tarlaları, nakışlı geleneksel gömlekler (vyshyvanka) ve altın kubbeli yapılarıyla bilinir."
+        ],
+        "Poland": [
+          "İçi patates, peynir veya meyve dolgulu pierogi mantıları ve Baltık kehribarıyla tanınan Orta Avrupa ülkesi.",
+          "Deniz & Balık: Baltık Denizi kıyılarında salamura/füme ringa balığı ve kızarmış morina çok yaygındır.",
+          "Tarih & Coğrafya: Vistül Nehri havzasında yer alır; kuzeyde Baltık kıyısı, güneyde Tatra Dağları uzanır.",
+          "Sokak Lezzeti: Uzun baget üzerinde mantarlı-peynirli zapiekanka ve halka simit (obwarzanek) sokakların klasiğidir.",
+          "Kültür & Simge: Renkli tarihi pazar meydanları, Chopin müziği ve ortaçağ tuğla kaleleriyle tanınır."
+        ],
+        "Netherlands": [
+          "Kanalları, yel değirmenleri ve denizden kazanılmış alçak düzlükleriyle tanınan Batı Avrupa ülkesi.",
+          "Deniz & Balık: Çiğ/salamura genç ringa balığının (haring) soğan ve turşuyla kuyruğundan tutularak yenmesi meşhurdur.",
+          "Tarih & Coğrafya: Kuzey Denizi kıyısında yer alır; ülkenin önemli bölümü deniz seviyesinin altındadır.",
+          "Sokak Lezzeti: Külah içinde kalın patates kızartması, karamelli gofret (stroopwafel) ve kibbeling (balık lokması) yaygındır.",
+          "Kültür & Simge: Lale tarlaları, bisiklet yolları ve mavi-beyaz porselenleriyle bilinir."
+        ],
+        "Belgium": [
+          "Kare gözlü sıcak gofretleri (waffle), el yapımı çikolataları ve iki kez kızartılan patatesleriyle ünlü ülke.",
+          "Deniz & Balık: Kuzey Denizi kıyısında tencerede pişirilen midye-patates (moules-frites) ulusal lezzetlerdendir.",
+          "Tarih & Coğrafya: Batı Avrupa'da yer alır; üç resmi dili ve tarihi lonca binalarıyla tanınır.",
+          "Sokak Lezzeti: Külah patates (frites), sıcak waffle ve manastır usulü atıştırmalıklar sokaklarda her köşededir.",
+          "Kültür & Simge: Çizgi roman sanatı, dantel işçiliği ve ortaçağ kanal şehirleriyle bilinir."
+        ],
+        "Austria": [
+          "Viyana kafeleri, klasik müzik mirası ve Alplerin kayak merkezleriyle tanınan denize kıyısı olmayan Orta Avrupa ülkesi.",
+          "Deniz & Balık: Denize kıyısı yoktur; Tuna Nehri ve Alp göllerinden çıkan alabalık ve sazan yemekleri yaygındır.",
+          "Tarih & Coğrafya: Tuna vadisi ile yüksek Alp zirveleri arasında uzanan tarihi imparatorluk merkezidir.",
+          "Sokak Lezzeti: Peynir dolgulu sosis (Käsekrainer) büfeleri, şinitzel sandviç ve elmalı strudel çok sevilir.",
+          "Kültür & Simge: Vals dansı, senfoni orkestraları ve barok saraylarıyla tanınır."
+        ],
+        "Finland": [
+          "Yüz binlerce gölü, sauna kültürü ve kuzey ışıklarıyla bilinen İskandinav/Kuzey Avrupa ülkesi.",
+          "Deniz & Balık: Baltık Denizi ve göllerden çıkan somon çorbası (lohikeitto) ile kızarmış küçük göl balığı (muikku) meşhurdur.",
+          "Tarih & Coğrafya: Kuzey Avrupa'da Baltık kıyısı ile Laponya kutup bölgesi arasında yer alır.",
+          "Sokak Lezzeti: Pirinç dolgulu Karelya böreği (karjalanpiirakka) ve pazar meydanlarında kızarmış balık atıştırmaları yaygındır.",
+          "Kültür & Simge: Ahşap saunalar, ren geyiği sürüleri ve tasarım eşyalarıyla tanınır."
+        ],
+        "Denmark": [
+          "Çavdar ekmeği üzerine dizilen açık sandviçleri (smørrebrød) ve bisiklet dostu başkent adalarıyla tanınan kuzey ülkesi.",
+          "Deniz & Balık: Kuzey Denizi ve Baltık sularından gelen salamura ringa, pisi balığı ve karidesli açık sandviçler öne çıkar.",
+          "Tarih & Coğrafya: Jutland Yarımadası ve yüzlerce adadan oluşan en güneydeki İskandinav ülkesidir.",
+          "Sokak Lezzeti: Kırmızı sosisli (pølser) arabaları, açık sandviçler ve tereyağlı hamur işleri yaygındır.",
+          "Kültür & Simge: Masal yazarlığı mirası, renkli liman evleri ve 'hygge' yaşam tarzıyla bilinir."
+        ],
+        "Ireland": [
+          "Zümrüt yeşili tepeleri, Kelt müziği ve sarp Atlantik falezleriyle tanınan Batı Avrupa ada ülkesi.",
+          "Deniz & Balık: Atlantik kıyılarında istiridye, füme somon ve kremalı deniz mahsulü çorbası çok popülerdir.",
+          "Tarih & Coğrafya: Büyük Britanya'nın batısında yer alan, ılıman yağışlı iklime sahip ada devletidir.",
+          "Sokak Lezzeti: Esmer soda ekmeği, patatesli lezzetler ve balık-patates dükkanları sokaklarda yaygındır.",
+          "Kültür & Simge: Üç yapraklı yonca, arp enstrümanı ve halk hikayeleriyle tanınır."
+        ],
+        "New Zealand": [
+          "İki ana adadan oluşan, volkanik gayzerleri, fiyortları ve Maori kültürüyle tanınan Okyanusya ülkesi.",
+          "Deniz & Balık: Yeşil kabuklu midye, kerevit ve taze Güney Pasifik balıkları kıyı mutfağının başrolündedir.",
+          "Tarih & Coğrafya: Avustralya'nın güneydoğusunda yer alır; yüksek karlı dağlar ve yeşil otlaklarla kaplıdır.",
+          "Sokak Lezzeti: Kıyma ve peynirli sıcak turtalar (meat pie), balık-patates ve hokey pokey dondurması sevilir.",
+          "Kültür & Simge: Haka dansı, uçamayan kivi kuşu ve doğa sporlarıyla tanınır."
+        ],
+        "Chile": [
+          "And Dağları ile Büyük Okyanus arasına sıkışmış, kuzeyden güneye 4.000 km'den fazla uzanan ince uzun Güney Amerika ülkesi.",
+          "Deniz & Balık: Çok uzun Pasifik kıyısı sayesinde deniz kestanesi, yılan balığı güveci, somon ve ceviche mutfakta öne çıkar.",
+          "Tarih & Coğrafya: Dünyanın en kurak çöllerinden biri ile güneydeki buzulları aynı sınırlar içinde barındırır.",
+          "Sokak Lezzeti: Fırınlanmış empanada, avokadolu-domatesli sosisli (completo) ve mısırlı turta çok yaygındır.",
+          "Kültür & Simge: Bağcılık vadileri, gizemli taş heykelli adası ve astronomi gözlemevleriyle bilinir."
+        ],
+        "Colombia": [
+          "Hem Büyük Okyanus'a hem Karayip Denizi'ne kıyısı bulunan, yüksek rakımlı kahve tarlalarıyla ünlü Güney Amerika ülkesi.",
+          "Deniz & Balık: Karayip kıyısında hindistan cevizi pilavı eşliğinde kızarmış bütün balık ve karides kokteyli meşhurdur.",
+          "Tarih & Coğrafya: Güney Amerika'nın kuzeybatısında And Dağları'nın üç kola ayrıldığı noktada yer alır.",
+          "Sokak Lezzeti: Mısır ekmeği (arepa), kızarmış empanada ve taze tropikal meyve tezgahları her sokaktadır.",
+          "Kültür & Simge: Zümrüt taşları, cumbia ve salsa dansları ile renkli çiçek festivalleriyle tanınır."
+        ],
+        "Cuba": [
+          "Klasik 1950'ler arabaları, salsa ritimleri ve şeker kamışı tarlalarıyla tanınan en büyük Karayip ada ülkesi.",
+          "Deniz & Balık: Karayip sularından gelen ıstakoz, karides ve sarımsaklı-limonlu balık filetoları kıyı sofralarında yer alır.",
+          "Tarih & Coğrafya: Meksika Körfezi ile Karayip Denizi'nin birleştiği noktada uzanan tropikal adadır.",
+          "Sokak Lezzeti: Kızarmış muz dilimleri (tostones), domuz/peynir dolgulu sandviçler ve taze şeker kamışı suyu yaygındır.",
+          "Kültür & Simge: Son müziği, kolonyal meydanları ve el sarımı tütün kültürüyle bilinir."
+        ],
+        "South Africa": [
+          "Üç ayrı başkenti, masa biçimli ikonik dağı ve geniş safari parklarıyla tanınan Afrika'nın en güneydeki ülkesi.",
+          "Deniz & Balık: İki okyanusun buluştuğu kıyılarda ıstakoz, istiridye ve baharatlı balık yemekleri tüketilir.",
+          "Tarih & Coğrafya: Hint Okyanusu ile Atlas Okyanusu'nun birleştiği Ümit Burnu'na ev sahipliği yapar.",
+          "Sokak Lezzeti: İçi köri dolgulu oyulmuş ekmek (bunny chow), baharatlı kurutulmuş et (biltong) ve açık ateş mangalı (braai) meşhurdur.",
+          "Kültür & Simge: On birden fazla resmi dili, gökkuşağı ulusu kimliği ve zengin yaban hayatıyla tanınır."
+        ],
+        "Nigeria": [
+          "Afrika'nın en kalabalık nüfusuna, dev film endüstrisine ve baharatlı Batı Afrika mutfağına sahip ülke.",
+          "Deniz & Balık: Gine Körfezi kıyılarında kurutulmuş/tütsülenmiş balık ve karides, güveç ve çorbalara yoğun aroma verir.",
+          "Tarih & Coğrafya: Nijer Nehri deltasını barındıran, savanlardan tropikal ormanlara uzanan Batı Afrika ülkesidir.",
+          "Sokak Lezzeti: Baharatlı ızgara et şişi (suya), kızarmış muz ve domatesli jollof pilavı çok yaygındır.",
+          "Kültür & Simge: Afrobeats müziği, renkli dokumalar ve canlı pazar kültürleriyle bilinir."
+        ],
+        "Kenya": [
+          "Büyük Rift Vadisi, savan safarileri ve uzun mesafe koşucularıyla tanınan Doğu Afrika ülkesi.",
+          "Deniz & Balık: Hint Okyanusu kıyısında hindistan cevizli balık köri, Victoria Gölü çevresinde ise kızarmış tilapia yaygındır.",
+          "Tarih & Coğrafya: Ekvator çizgisinin tam üzerinde yer alır; karlı zirveler ile Hint Okyanusu kıyısını birleştirir.",
+          "Sokak Lezzeti: Kızarmış hamur (mandazi), şişte ızgara et (nyama choma) ve mısır unu (ugali) temel lezzetlerdir.",
+          "Kültür & Simge: Kızıl örtülü Masai kültürü, vahşi yaşam göçleri ve çay plantasyonlarıyla tanınır."
+        ],
+        "Algeria": [
+          "Afrika'nın yüzölçümü bakımından en büyük ülkesi olup topraklarının büyük kısmı Büyük Sahra Çölü'nden oluşur.",
+          "Deniz & Balık: Akdeniz kıyısındaki liman kentlerinde ızgara sardalya, karides ve baharatlı balık güveçleri öne çıkar.",
+          "Tarih & Coğrafya: Kuzeyde Akdeniz kıyısı ve Atlas Dağları, güneyde ise uçsuz bucaksız çöl platoları yer alır.",
+          "Sokak Lezzeti: Nohut unundan yapılan sıcak garantita, kuskus ve hurmalı hamur tatlıları yaygındır.",
+          "Kültür & Simge: Beyaz taşlı tarihi Kasbah mahalleleri, çöl vahaları ve Rai müziğiyle bilinir."
+        ],
+        "Tunisia": [
+          "Antik Kartaca kalıntıları, zeytinlikleri ve acı biber ezmesi (harissa) ile tanınan Akdeniz kıyısındaki Kuzey Afrika ülkesi.",
+          "Deniz & Balık: Akdeniz kıyılarında ton balığı, ahtapot ve ızgara levrek sofraların vazgeçilmezidir.",
+          "Tarih & Coğrafya: Afrika'nın en kuzey ucunu barındırır; kuzeyi Akdeniz iklimi, güneyi Sahra Çölü'dür.",
+          "Sokak Lezzeti: İnce yufka içinde yumurtalı-ton balıklı börek (brik) ve harissalı sandviçler çok sevilir.",
+          "Kültür & Simge: Mavi-beyaz kıyı kasabaları, mozaik müzeleri ve çöl film platolarıyla tanınır."
+        ],
+        "Vietnam": [
+          "İnce pirinç erişteli aromatik çorbası (pho) ve Fransız bagetinin yerel uyarlaması (bánh mì) ile ünlü Güneydoğu Asya ülkesi.",
+          "Deniz & Balık: Mekong Deltası ve Güney Çin Denizi kıyılarında balık sosu, karidesli taze börekler ve yengeç öne çıkar.",
+          "Tarih & Coğrafya: S harfini andıran kıyı şeridi, kireçtaşı adacıklı koyları ve pirinç teraslarıyla tanınır.",
+          "Sokak Lezzeti: Küçük taburelerde içilen pho çorbası, bánh mì sandviç ve yoğun sütlü buzlu kahve her köşededir.",
+          "Kültür & Simge: Konik hasır şapkalar, su kuklası tiyatrosu ve nehir pazarlarıyla bilinir."
+        ],
+        "Philippines": [
+          "Yedi binden fazla adadan oluşan, İspanyol ve Asya etkilerini taşıyan tropikal Güneydoğu Asya takımada ülkesi.",
+          "Deniz & Balık: Adalar ülkesi olduğu için süt balığı (bangus), sirke/limonla marine edilmiş çiğ balık (kinilaw) ve karides çok yaygındır.",
+          "Tarih & Coğrafya: Büyük Okyanus'un batısında volkanik adalar ve pirinç teraslarıyla çevrili coğrafyadır.",
+          "Sokak Lezzeti: Şişte tatlı-tuzlu ızgaralar, bahar böreği (lumpia) ve renkli buzlu tatlı (halo-halo) çok popülerdir.",
+          "Kültür & Simge: Süslü jeepney minibüsleri, beyaz kumsallar ve ada festivalleriyle tanınır."
+        ],
+        "Malaysia": [
+          "Malay, Çin ve Hint mutfaklarının harmanlandığı; ikiz gökdelenleri ve tropikal yağmur ormanlarıyla bilinen ülke.",
+          "Deniz & Balık: Hindistan cevizi sütlü pirinç (nasi lemak) yanında kurutulmuş hamsi (ikan bilis) ve baharatlı balık köri öne çıkar.",
+          "Tarih & Coğrafya: Hem yarımada hem de Borneo adası üzerinde toprakları bulunan Güneydoğu Asya ülkesidir.",
+          "Sokak Lezzeti: Roti canai, satay şişleri ve baharatlı laksa erişte çorbası gece pazarlarının gözdesidir.",
+          "Kültür & Simge: İkiz kuleler, çay yaylaları ve tropikal biyoçeşitliliğiyle tanınır."
+        ],
+        "Kazakhstan": [
+          "Dünyanın denize kıyısı olmayan en büyük ülkesi olup uçsuz bucaksız Orta Asya bozkırlarına yayılır.",
+          "Deniz & Balık: Açık denize kıyısı olmasa da Hazar Denizi kıyısında ve Balkaş Gölü çevresinde balıkçılık yapılır.",
+          "Tarih & Coğrafya: Hazar Denizi'nden Altay Dağları'na uzanan tarihi göçebe ve İpek Yolu coğrafyasıdır.",
+          "Sokak Lezzeti: Bozkır geleneğinden gelen haşlanmış et-hamur (beşparmak), kızarmış hamur (baursak) ve kımız öne çıkar.",
+          "Kültür & Simge: Dombra çalgısı, kartalla avcılık geleneği ve uzay fırlatma üssüyle bilinir."
+        ],
+        "Uzbekistan": [
+          "Semerkant ve Buhara gibi İpek Yolu şehirleri, turkuaz çinili medreseleri ve kazan pilavıyla ünlü Orta Asya ülkesi.",
+          "Deniz & Balık: İki kez karayla çevrili nadir ülkelerdendir; nehir vadilerinde sazan ve yayın balığı tüketilir.",
+          "Tarih & Coğrafya: Amuderya ve Siriderya nehirleri arasında uzanan tarihi vaha şehirleri coğrafyasıdır.",
+          "Sokak Lezzeti: Tandırda pişen etli samsa böreği, büyük kazanlarda özbek pilavı ve sıcak tandır ekmeği yaygındır.",
+          "Kültür & Simge: İpek dokumacılığı, çini mimarisi ve misafirperver çayhaneleriyle tanınır."
         ]
       };
 
@@ -792,6 +1088,10 @@
       let distanceLineLayer = null;
       let distanceLabelMarker = null;
       let countryFeatureList = [];
+
+      // Wikipedia'dan çekilen canlı ipuçlarını önbellekte tutar
+      const wikiClueCache = {};
+      const wikiFetchInFlight = {};
 
       const localUi = {
         myId: "",
@@ -872,6 +1172,8 @@
       const hintsList = document.getElementById("hints-list");
       const roundResultBox = document.getElementById("round-result-box");
       const liveScoresList = document.getElementById("live-scores-list");
+      const returnLobbyGameBtn = document.getElementById("return-lobby-game-btn");
+      const leaveGameBtn = document.getElementById("leave-game-btn");
       const gameMsg = document.getElementById("game-msg");
 
       const endSub = document.getElementById("end-sub");
@@ -915,23 +1217,38 @@
       }
 
       function toDisplayName(geoName) {
-        return TR_NAME_MAP[geoName] || geoName || "Bilinmeyen Ülke";
+        if (TR_NAME_MAP[geoName]) return TR_NAME_MAP[geoName];
+        const norm = normalizeTr(geoName);
+        for (const k in TR_NAME_MAP) {
+          if (normalizeTr(k) === norm) return TR_NAME_MAP[k];
+        }
+        return geoName || "Bilinmeyen Ülke";
+      }
+
+      function findBankKeyForGeoName(geoName) {
+        if (CLUE_BANK_BY_KEY[geoName]) return geoName;
+        const norm = normalizeTr(geoName);
+        for (const k in CLUE_BANK_BY_KEY) {
+          if (normalizeTr(k) === norm) return k;
+        }
+        return "";
       }
 
       function inferContinent(latLng, geoName) {
-        if (geoName === "Brazil" || geoName === "Argentina" || geoName === "Peru" || geoName === "Chile" || geoName === "Colombia") {
+        const key = findBankKeyForGeoName(geoName) || geoName;
+        if (key === "Brazil" || key === "Argentina" || key === "Peru" || key === "Chile" || key === "Colombia" || key === "Bolivia" || key === "Venezuela") {
           return "Güney Amerika";
         }
-        if (geoName === "Mexico" || geoName === "Canada" || geoName === "United States of America") {
+        if (key === "Mexico" || key === "Canada" || key === "United States of America" || key === "United States" || key === "Cuba") {
           return "Kuzey Amerika";
         }
-        if (geoName === "Egypt" || geoName === "Morocco" || geoName === "Nigeria" || geoName === "Kenya" || geoName === "South Africa" || geoName === "Algeria" || geoName === "Tunisia") {
+        if (key === "Egypt" || key === "Morocco" || key === "Nigeria" || key === "Kenya" || key === "South Africa" || key === "Algeria" || key === "Tunisia" || key === "Ethiopia" || key === "Madagascar") {
           return "Afrika";
         }
-        if (geoName === "Japan" || geoName === "South Korea" || geoName === "Thailand" || geoName === "Indonesia" || geoName === "India" || geoName === "China" || geoName === "Vietnam" || geoName === "Saudi Arabia" || geoName === "Iran" || geoName === "Turkey") {
+        if (key === "Japan" || key === "South Korea" || key === "Thailand" || key === "Indonesia" || key === "India" || key === "China" || key === "Vietnam" || key === "Saudi Arabia" || key === "Iran" || key === "Turkey" || key === "Philippines" || key === "Malaysia" || key === "Kazakhstan" || key === "Uzbekistan" || key === "Nepal" || key === "Mongolia") {
           return "Asya";
         }
-        if (geoName === "Australia" || geoName === "New Zealand") {
+        if (key === "Australia" || key === "New Zealand") {
           return "Okyanusya";
         }
         if (latLng) {
@@ -963,7 +1280,7 @@
       }
 
       function getMaxExtraHints() {
-        return room.difficulty === "hard" ? 1 : 2;
+        return room.difficulty === "hard" ? 1 : 4;
       }
 
       function getMyExtraHintsCount() {
@@ -1050,33 +1367,119 @@
 
       function sanitizeClueText(text, geoName, trName) {
         let out = text || "";
-        [geoName, trName].forEach(function (nm) {
+        const tokens = [geoName, trName];
+        if (trName && trName.length >= 5) {
+          tokens.push(trName.slice(0, trName.length - 1));
+        }
+        tokens.forEach(function (nm) {
           if (nm && nm.length > 2) {
             const escaped = nm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             out = out.replace(new RegExp(escaped, "gi"), "bu ülke");
           }
         });
+        out = out.replace(/\(.*?\)/g, "").replace(/\s{2,}/g, " ").trim();
         return out;
       }
 
-      function getSanitizedClues(geoName, trName) {
-        const bank = CLUE_BANK_BY_KEY[geoName];
-        if (bank && bank.length >= 3) {
-          return bank.map(function (c) { return sanitizeClueText(c, geoName, trName); });
+      function splitSentences(paragraph) {
+        if (!paragraph) return [];
+        return paragraph
+          .split(/(?<=[.!?])\s+/)
+          .map(function (s) { return s.trim(); })
+          .filter(function (s) { return s.length >= 25; });
+      }
+
+      function ensureWikipediaCluesForCountry(geoName, trName) {
+        if (!geoName) return;
+        if (findBankKeyForGeoName(geoName)) return;
+        if (wikiClueCache[geoName] || wikiFetchInFlight[geoName]) return;
+
+        wikiFetchInFlight[geoName] = true;
+        const trTitle = encodeURIComponent(trName || geoName);
+        const enTitle = encodeURIComponent(geoName);
+
+        fetch("https://tr.wikipedia.org/api/rest_v1/page/summary/" + trTitle)
+          .then(function (r) {
+            if (!r.ok) throw new Error("tr_not_found");
+            return r.json();
+          })
+          .then(function (data) {
+            const extract = data && data.extract ? data.extract : "";
+            const sentences = splitSentences(extract);
+            if (sentences.length === 0) throw new Error("tr_empty");
+            wikiClueCache[geoName] = sentences.slice(0, 5).map(function (s, idx) {
+              const prefix = idx === 0 ? "Ansiklopedi Özeti: " : ("Bilgi #" + (idx + 1) + ": ");
+              return sanitizeClueText(prefix + s, geoName, trName);
+            });
+            delete wikiFetchInFlight[geoName];
+            if (room.status === "playing" && room.targetGeoName === geoName) {
+              renderGame();
+            }
+          })
+          .catch(function () {
+            fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + enTitle)
+              .then(function (r2) {
+                if (!r2.ok) throw new Error("en_not_found");
+                return r2.json();
+              })
+              .then(function (data2) {
+                const extract2 = data2 && data2.extract ? data2.extract : "";
+                const sentences2 = splitSentences(extract2);
+                if (sentences2.length > 0) {
+                  wikiClueCache[geoName] = sentences2.slice(0, 5).map(function (s, idx) {
+                    const prefix = idx === 0 ? "Dünya Ansiklopedisi: " : ("Bilgi #" + (idx + 1) + ": ");
+                    return sanitizeClueText(prefix + s, geoName, trName);
+                  });
+                }
+              })
+              .catch(function () {})
+              .finally(function () {
+                delete wikiFetchInFlight[geoName];
+                if (room.status === "playing" && room.targetGeoName === geoName) {
+                  renderGame();
+                }
+              });
+          });
+      }
+
+      function getSanitizedClues(geoName, trName, latLng) {
+        const bankKey = findBankKeyForGeoName(geoName);
+        if (bankKey && CLUE_BANK_BY_KEY[bankKey]) {
+          return CLUE_BANK_BY_KEY[bankKey].map(function (c) {
+            return sanitizeClueText(c, geoName, trName);
+          });
         }
+
+        if (geoName && wikiClueCache[geoName] && wikiClueCache[geoName].length > 0) {
+          return wikiClueCache[geoName];
+        }
+
+        if (geoName) {
+          ensureWikipediaCluesForCountry(geoName, trName);
+        }
+
+        const cont = inferContinent(latLng, geoName);
+        const latVal = latLng ? Number(latLng.lat) : 20;
+        const lngVal = latLng ? Number(latLng.lng) : 15;
+        const hemiNs = latVal >= 0 ? "kuzey yarımkürede" : "güney yarımkürede";
+        const hemiEw = lngVal >= 0 ? "doğu boylamında" : "batı boylamında";
+        const firstLetter = (trName || geoName || "U").charAt(0).toLocaleUpperCase("tr-TR");
+        const lenCount = (trName || geoName || "").replace(/\s+/g, "").length;
+
         return [
-          sanitizeClueText("Kendi kıtasında belirgin kıyı veya sınır hattına sahip; sokak lezzetleri ve deniz/balık kültürüyle tanınan ülke.", geoName, trName),
-          sanitizeClueText("Deniz & Balık: Kıyı veya iç sularındaki balık/deniz ürünlerini yerel baharatlarla buluşturan bir mutfağı vardır.", geoName, trName),
-          sanitizeClueText("Tarih & Coğrafya: Farklı dönemlerin izlerini taşıyan, kendine özgü iklim kuşağında yer alan bir ülkedir.", geoName, trName)
+          cont + " bölgesinde yer alan bu ülkenin detaylı ansiklopedi verisi yükleniyor...",
+          "Coğrafi Konum: " + cont + " kıtasında, " + hemiNs + " ve " + hemiEw + " konumlanmıştır.",
+          "İsim İpucu: Türkçe adı \"" + firstLetter + "\" harfiyle başlar ve " + lenCount + " harften oluşur.",
+          "Kültür & Mutfak: Bulunduğu bölgenin iklimine özgü tarım ürünleri, baharatlar ve yerel sofralarıyla tanınır.",
+          "Harita İpucu: Yaklaşık " + Math.abs(Math.round(latVal)) + "° " + (latVal >= 0 ? "Kuzey" : "Güney") + " enlemi civarında yer alır."
         ];
       }
 
       function pickRandomGeoCountry() {
-        const curatedKeys = Object.keys(CLUE_BANK_BY_KEY);
         const curatedMatches = countryFeatureList.filter(function (item) {
-          return curatedKeys.indexOf(item.geoName) !== -1;
+          return findBankKeyForGeoName(item.geoName) !== "";
         });
-        const pool = curatedMatches.length > 0 ? curatedMatches : countryFeatureList;
+        const pool = curatedMatches.length >= 10 ? curatedMatches : countryFeatureList;
         if (pool.length > 0) {
           const item = pool[Math.floor(Math.random() * pool.length)];
           const ll = item.latLng || { lat: 25, lng: 20 };
@@ -1585,7 +1988,7 @@
 
           hintsTitle.textContent = "İpuçları (1. Ortak · Ek İpuçları Sana Özel)";
           hintsList.innerHTML = "";
-          const clues = getSanitizedClues(room.targetGeoName, room.targetTrName);
+          const clues = getSanitizedClues(room.targetGeoName, room.targetTrName, room.targetLatLng);
           const firstLi = document.createElement("li");
           firstLi.textContent = clues[0] + " (Ortak · Ücretsiz)";
           hintsList.appendChild(firstLi);
@@ -1653,10 +2056,10 @@
           hintsTitle.textContent = "Ülkeye Özel İpuçları";
           hintsList.innerHTML = "";
           if (room.phase === "picking") {
-            hintsList.innerHTML = '<li style="color: var(--muted);">Ülke seçildiğinde tarih, sokak lezzeti veya deniz/balık kültürüne dair ilk ücretsiz ipucu açılır.</li>';
+            hintsList.innerHTML = '<li style="color: var(--muted);">Ülke seçildiğinde o ülkeye ait özgün tarih, mutfak veya ansiklopedi ipuçları açılır.</li>';
             buyHintBtn.disabled = true;
           } else {
-            const clues = getSanitizedClues(room.targetGeoName, room.targetTrName);
+            const clues = getSanitizedClues(room.targetGeoName, room.targetTrName, room.targetLatLng);
             const visibleCount = Math.min(clues.length, 1 + myHints);
             for (let i = 0; i < visibleCount; i++) {
               const li = document.createElement("li");
@@ -1726,7 +2129,7 @@
 
       function attachRoom(code) {
         disconnectRoom();
-        roomRef = db.ref("dunya_tahmin_v7/" + code);
+        roomRef = db.ref("dunya_tahmin_v9/" + code);
 
         roomRef.on("value", function (snap) {
           const data = snap.val();
@@ -1788,7 +2191,7 @@
 
       const prevSess = loadSession();
       if (prevSess && prevSess.code && prevSess.playerId) {
-        db.ref("dunya_tahmin_v7/" + prevSess.code).get().then(function (snap) {
+        db.ref("dunya_tahmin_v9/" + prevSess.code).get().then(function (snap) {
           const val = snap.val();
           if (val && Array.isArray(val.players) && val.players.some(function (p) { return p.id === prevSess.playerId; })) {
             localUi.myId = prevSess.playerId;
@@ -1807,7 +2210,7 @@
         localUi.myId = myId;
         saveSession(code, myId);
 
-        db.ref("dunya_tahmin_v7/" + code).set({
+        db.ref("dunya_tahmin_v9/" + code).set({
           code: code,
           hostId: myId,
           status: "lobby",
@@ -1842,7 +2245,7 @@
         if (!name) { alert("Lütfen oyuncu adını yaz."); usernameInput.focus(); return; }
         if (code.length < 4) { alert("Lütfen 4 haneli davet kodunu gir."); roomCodeInput.focus(); return; }
 
-        const targetRef = db.ref("dunya_tahmin_v7/" + code);
+        const targetRef = db.ref("dunya_tahmin_v9/" + code);
         targetRef.get().then(function (snap) {
           const existing = snap.val();
           if (!existing) { alert("Bu davet koduyla açık oda bulunamadı."); return; }
@@ -2058,6 +2461,33 @@
         pushUpdate({ extraHintsCount: nextHints });
       });
 
+      returnLobbyGameBtn.addEventListener("click", function () {
+        clearBotTimer();
+        clearAutoAdvanceTimer();
+        if (isHost()) {
+          pushUpdate({
+            status: "lobby",
+            phase: "picking",
+            turnNumber: 1,
+            targetGeoName: "",
+            targetTrName: "",
+            targetContinent: "",
+            targetLatLng: null,
+            extraHintsCount: 0,
+            playerExtraHints: {},
+            playerGuesses: {},
+            guessGeoName: "",
+            guessTrName: "",
+            guessLatLng: null,
+            lastDistanceKm: null,
+            lastDirection: "",
+            lastEarnedPts: 0
+          });
+        } else {
+          renderLobby();
+        }
+      });
+
       backToLobbyBtn.addEventListener("click", function () {
         if (!isHost()) return;
         clearBotTimer();
@@ -2065,9 +2495,13 @@
         pushUpdate({ status: "lobby" });
       });
 
-      leaveRoomBtn.addEventListener("click", function () {
+      function leaveCurrentRoom() {
         clearSession();
-        if (!roomRef) return;
+        if (!roomRef) {
+          showScreen(homeScreen);
+          statusBadge.textContent = "Giriş";
+          return;
+        }
         const remaining = room.players.filter(function (p) { return p.id !== localUi.myId; });
         if (remaining.length === 0) {
           roomRef.remove();
@@ -2079,7 +2513,10 @@
         disconnectRoom();
         showScreen(homeScreen);
         statusBadge.textContent = "Giriş";
-      });
+      }
+
+      leaveRoomBtn.addEventListener("click", leaveCurrentRoom);
+      leaveGameBtn.addEventListener("click", leaveCurrentRoom);
     })();
   </script>
 </body>
